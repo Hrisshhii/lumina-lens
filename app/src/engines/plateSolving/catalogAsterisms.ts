@@ -6,7 +6,7 @@
  */
 
 import type { CatalogAsterism, KdTreeNode, NearestMatchResult } from "./types";
-import { buildKdTree, rangeSearchKdTree, nearestNeighborKdTree } from "./spatialIndex";
+import { buildKdTree, rangeSearchKdTree, nearestNeighborKdTree } from "./spatialIndex.ts";
 import catalogAsterismsJson from "./catalogAsterismsData.json";
 
 /**
