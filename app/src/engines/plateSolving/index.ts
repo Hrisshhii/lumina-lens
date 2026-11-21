@@ -5,3 +5,5 @@
 export * from "./types";
 export * from "./triangleInvariants";
 export * from "./asterismGenerator";
+export * from "./spatialIndex";
+export * from "./catalogAsterisms";
