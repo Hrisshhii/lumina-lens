@@ -106,10 +106,10 @@ Read [notes/Phase-2/README.md](notes/Phase-2/README.md) for the complete enginee
 
 Read [notes/Phase-3/README.md](notes/Phase-3/README.md) for the complete engineering logs:
 - **Step 1:** Asterism generation & geometric invariants — scale-invariant triangle hashes, normalized side ratios $(r_1, r_2)$, interior angles, and counter-clockwise cyclic parity (`triangleInvariants.ts`, `asterismGenerator.ts`) (Completed ✅).
-- **Step 2:** Catalog asterism precomputation & spatial indexing (Kd-tree / hash table) (Current 🔄).
-- **Step 3:** Asterism matching & Lost-in-Space hypothesis verification (geometric voting & RANSAC).
+- **Step 2:** Catalog asterism precomputation & spatial indexing (Kd-tree / hash table) (`spatialIndex.ts`, `catalogAsterisms.ts`) (Completed ✅).
+- **Step 3:** Asterism matching & Lost-in-Space hypothesis verification (geometric voting & RANSAC) (Current 🔄).
 - **Step 4:** Camera attitude determination & WCS astrometric calibration (Wahba's problem, SVD/Kabsch, FOV solving).
 - **Step 5:** Dynamic celestial grid & constellation projection.
 - **Step 6:** Plate solving debug visualizer & real-time performance benchmarking.
 
-**Status:** Phase 3 Step 1 Complete ✅. Moving to Step 2 (Catalog Asterism Precomputation & Spatial Indexing).
+**Status:** Phase 3 Step 2 Complete ✅. Moving to Step 3 (Asterism Matching & Lost-in-Space Hypothesis Verification).
