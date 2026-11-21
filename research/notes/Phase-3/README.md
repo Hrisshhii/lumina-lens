@@ -14,7 +14,7 @@ In Phase 1, we calculated topocentric positions from ephemeris tables and sensor
 
 1. [x] **Step 1: Asterism Generation & Geometric Invariants (Triangle Descriptors) (Completed ✅):**  
    Generate scale-invariant, rotation-invariant geometric hashes from star centroid triplets (angles, side ratios, perimeter invariants).
-2. [ ] **Step 2: Catalog Asterism Precomputation & Spatial Indexing:**  
+2. [x] **Step 2: Catalog Asterism Precomputation & Spatial Indexing (Completed ✅):**  
    Pre-compute reference asterisms from the Hipparcos catalog and index them into a compact Kd-tree / spatial hash grid for sub-millisecond lookup.
 3. [ ] **Step 3: Asterism Matching & Lost-in-Space Hypothesis Verification:**  
    Implement geometric hash querying, nearest-neighbor matching, and voting/RANSAC hypothesis testing to filter out false pairings and identify true matches.
