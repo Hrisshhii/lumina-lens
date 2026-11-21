@@ -7,7 +7,7 @@
 
 import type { CatalogAsterism, KdTreeNode, NearestMatchResult } from "./types";
 import { buildKdTree, rangeSearchKdTree, nearestNeighborKdTree } from "./spatialIndex.ts";
-import catalogAsterismsJson from "./catalogAsterismsData.json";
+import catalogAsterismsJson from "./catalogAsterismsData.json" with { type: "json" };
 
 /**
  * Embedded reference catalog asterisms derived from the Hipparcos catalog (V <= 3.5).
