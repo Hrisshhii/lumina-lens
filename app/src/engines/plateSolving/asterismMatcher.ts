@@ -23,12 +23,32 @@ const DEFAULT_MATCH_OPTIONS: Required<AsterismMatchOptions> = {
   featureTolerance: 0.025,
   momentTolerance: 0.015,
   scaleToleranceRatio: 0.08,
-  angularErrorThresholdDeg: 0.75,
+  angularErrorThresholdDeg: 0.45,
   minInlierStars: 3,
   minScalePxPerDeg: 4.0,
-  maxScalePxPerDeg: 150.0,
+  maxScalePxPerDeg: 120.0,
   maxObservedStars: 20,
 };
+
+function signedArea2D(
+  a: { x: number; y: number },
+  b: { x: number; y: number },
+  c: { x: number; y: number }
+): number {
+  return (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);
+}
+
+function det3D(
+  a: [number, number, number],
+  b: [number, number, number],
+  c: [number, number, number]
+): number {
+  return (
+    a[0] * (b[1] * c[2] - b[2] * c[1]) -
+    a[1] * (b[0] * c[2] - b[2] * c[0]) +
+    a[2] * (b[0] * c[1] - b[1] * c[0])
+  );
+}
 
 interface CandidateTriangleMatch {
   obsTri: TriangleDescriptor;
@@ -215,7 +235,17 @@ export function matchAsterismsAndVerify(
 
       if (!seedConsistent) continue;
 
-      // Expand consensus set using RANSAC pairwise verification
+      // Determine handedness/chirality parity between 2D image plane and 3D celestial sphere
+      const seedArea2D = signedArea2D(seedPairs[0].obs, seedPairs[1].obs, seedPairs[2].obs);
+      const seedDet3D = det3D(
+        seedPairs[0].cat.unitVector,
+        seedPairs[1].cat.unitVector,
+        seedPairs[2].cat.unitVector
+      );
+      const seedParity = Math.sign(seedArea2D) * Math.sign(seedDet3D);
+      if (seedParity === 0) continue;
+
+      // Expand consensus set using RANSAC pairwise verification + chirality consistency
       const inliers = [...seedPairs];
       const usedObsIds = new Set<number>(inliers.map((p) => p.obs.id));
       const usedHips = new Set<number>(inliers.map((p) => p.cat.hip));
@@ -227,6 +257,18 @@ export function matchAsterismsAndVerify(
         const obs = starById.get(votePair.obsId);
         const cat = getCatalogStarByHip(votePair.hip);
         if (!obs || !cat) continue;
+
+        // Chirality check against seed baseline (seed0, seed1)
+        const areaK = signedArea2D(seedPairs[0].obs, seedPairs[1].obs, obs);
+        const detK = det3D(
+          seedPairs[0].cat.unitVector,
+          seedPairs[1].cat.unitVector,
+          cat.unitVector
+        );
+        const parityK = Math.sign(areaK) * Math.sign(detK);
+        if (parityK !== 0 && parityK !== seedParity) {
+          continue;
+        }
 
         let consistentWithAll = true;
         for (const existing of inliers) {
@@ -331,6 +373,11 @@ export function matchAsterismsAndVerify(
           executionTimeMs: 0,
         };
       }
+    }
+
+    // Early-exit once a strong consensus solution has been confirmed
+    if (bestHypothesis && bestHypothesis.inlierCount >= 6 && bestHypothesis.angularRmseDeg < 0.2 && sIdx >= 8) {
+      break;
     }
   }
 
