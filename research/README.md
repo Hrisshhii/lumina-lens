@@ -33,7 +33,9 @@ research/
 │   │   └── step-6: star candidate debug overlay.md
 │   └── Phase-3/                    # Plate Solving & Geometric Pattern Recognition logs
 │       ├── README.md               # Phase 3 master overview & solver pipeline
-│       └── step-1: asterism generation & geometric invariants.md
+│       ├── step-1: asterism generation & geometric invariants.md
+│       ├── step-2: catalog asterism precomputation & spatial indexing.md
+│       └── step-3: asterism matching & hypothesis verification.md
 ├── Backend-Architecture-analysis.md # Detailed backend subsystem analysis
 ├── Frontend-Architecture-analysis.md # Detailed frontend subsystem analysis
 └── Frontend-Bankend-comms-analysis.md # API contracts & integration analysis
