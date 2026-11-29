@@ -68,8 +68,8 @@ This document outlines the multi-phase journey of **Lumina Lens**, from initial 
 
 - [x] **Step 1: Asterism Generation & Geometric Invariants (Completed ✅):** Generate scale-invariant, rotation-invariant triangle hashes $(r_1, r_2)$ and interior angles from star centroid triplets.
 - [x] **Step 2: Catalog Asterism Precomputation & Spatial Indexing (Completed ✅):** Pre-calculate and index Hipparcos catalog triangle fingerprints into a compact spatial Kd-tree.
-- [ ] **Step 3: Asterism Matching & Hypothesis Verification (Current 🔄):** Implement fast geometric hash lookups, candidate voting, and RANSAC consensus matching.
-- [ ] **Step 4: Camera Attitude Determination & WCS Calibration:** Solve camera orientation quaternion, precise center coordinates $(\text{RA}, \text{Dec})$, and true Field of View (FOV) via SVD/Kabsch.
+- [x] **Step 3: Asterism Matching & Hypothesis Verification (Completed ✅):** Implement fast geometric hash lookups, candidate voting, and RANSAC consensus matching.
+- [ ] **Step 4: Camera Attitude Determination & WCS Calibration (Current 🔄):** Solve camera orientation quaternion, precise center coordinates $(\text{RA}, \text{Dec})$, and true Field of View (FOV) via SVD/Kabsch.
 - [ ] **Step 5: Dynamic Celestial Grid & Constellation Projection:** Project celestial coordinate grids and constellation lines onto the camera sensor plane.
 - [ ] **Step 6: Plate Solving Debug Visualizer & Real-Time Verification:** Interactive match vector overlays, catalog alignment verification, and live diagnostics HUD.
 

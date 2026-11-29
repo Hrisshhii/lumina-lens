@@ -16,7 +16,7 @@ In Phase 1, we calculated topocentric positions from ephemeris tables and sensor
    Generate scale-invariant, rotation-invariant geometric hashes from star centroid triplets (angles, side ratios, perimeter invariants).
 2. [x] **Step 2: Catalog Asterism Precomputation & Spatial Indexing (Completed ✅):**  
    Pre-compute reference asterisms from the Hipparcos catalog and index them into a compact Kd-tree / spatial hash grid for sub-millisecond lookup.
-3. [ ] **Step 3: Asterism Matching & Lost-in-Space Hypothesis Verification:**  
+3. [x] **Step 3: Asterism Matching & Lost-in-Space Hypothesis Verification (Completed ✅):**  
    Implement geometric hash querying, nearest-neighbor matching, and voting/RANSAC hypothesis testing to filter out false pairings and identify true matches.
 4. [ ] **Step 4: Camera Attitude Determination & WCS Astrometric Calibration:**  
    Calculate the camera attitude matrix / quaternion using the Davenport q-method / Wahba's problem (SVD/Kabsch algorithm) and solve true Field of View (FOV).
