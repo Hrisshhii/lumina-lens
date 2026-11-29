@@ -24,7 +24,7 @@ const DEFAULT_MATCH_OPTIONS: Required<AsterismMatchOptions> = {
   momentTolerance: 0.015,
   scaleToleranceRatio: 0.08,
   angularErrorThresholdDeg: 0.45,
-  minInlierStars: 3,
+  minInlierStars: 4,
   minScalePxPerDeg: 4.0,
   maxScalePxPerDeg: 120.0,
   maxObservedStars: 20,
@@ -275,7 +275,8 @@ export function matchAsterismsAndVerify(
           const pxDist = euclideanDistance(obs, existing.obs);
           const obsAngle = pxDist / s0;
           const catAngle = angularSeparationDeg(cat.unitVector, existing.cat.unitVector);
-          if (Math.abs(obsAngle - catAngle) > config.angularErrorThresholdDeg) {
+          const maxErr = Math.min(config.angularErrorThresholdDeg, Math.max(0.18, catAngle * 0.06));
+          if (Math.abs(obsAngle - catAngle) > maxErr) {
             consistentWithAll = false;
             break;
           }
