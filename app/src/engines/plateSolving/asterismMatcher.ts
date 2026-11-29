@@ -24,7 +24,7 @@ const DEFAULT_MATCH_OPTIONS: Required<AsterismMatchOptions> = {
   momentTolerance: 0.015,
   scaleToleranceRatio: 0.08,
   angularErrorThresholdDeg: 0.45,
-  minInlierStars: 4,
+  minInlierStars: 5,
   minScalePxPerDeg: 4.0,
   maxScalePxPerDeg: 120.0,
   maxObservedStars: 20,
