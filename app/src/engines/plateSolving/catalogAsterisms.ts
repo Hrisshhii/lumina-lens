@@ -5,9 +5,29 @@
  * 2D Kd-tree for high-speed Lost-in-Space candidate retrieval.
  */
 
-import type { CatalogAsterism, KdTreeNode, NearestMatchResult } from "./types";
+import type { CatalogAsterism, CatalogStarRecord, KdTreeNode, NearestMatchResult } from "./types";
 import { buildKdTree, rangeSearchKdTree, nearestNeighborKdTree } from "./spatialIndex.ts";
 import catalogAsterismsJson from "./catalogAsterismsData.json" with { type: "json" };
+import catalogStarsJson from "./catalogStarsData.json" with { type: "json" };
+
+/**
+ * Embedded reference catalog stars (V <= 3.5) with 3D unit vectors.
+ */
+export const CATALOG_STARS: CatalogStarRecord[] = catalogStarsJson as CatalogStarRecord[];
+
+/**
+ * O(1) lookup map from Hipparcos ID to CatalogStarRecord.
+ */
+export const CATALOG_STAR_MAP: Map<number, CatalogStarRecord> = new Map(
+  CATALOG_STARS.map((s) => [s.hip, s])
+);
+
+/**
+ * Retrieves a catalog star record by Hipparcos ID.
+ */
+export function getCatalogStarByHip(hip: number): CatalogStarRecord | undefined {
+  return CATALOG_STAR_MAP.get(hip);
+}
 
 /**
  * Embedded reference catalog asterisms derived from the Hipparcos catalog (V <= 3.5).

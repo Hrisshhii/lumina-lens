@@ -86,3 +86,51 @@ export interface NearestMatchResult {
   asterism: CatalogAsterism;
   distance: number;
 }
+
+/**
+ * Step 3: Asterism Matching & Lost-in-Space Hypothesis Verification Contracts
+ */
+
+export interface StarCorrespondence {
+  obsStarId: number;
+  hip: number;
+  name?: string;
+  obsX: number;
+  obsY: number;
+  raDeg: number;
+  decDeg: number;
+  unitVector: [number, number, number];
+  votes: number;
+  angularErrorDeg?: number;
+}
+
+export interface PlateMatchHypothesis {
+  matched: boolean;
+  confidence: number;
+  inlierCount: number;
+  totalObservedStars: number;
+  impliedScalePxPerDeg: number;
+  angularRmseDeg: number;
+  correspondences: StarCorrespondence[];
+  matchedTriangleCount: number;
+  executionTimeMs: number;
+}
+
+export interface AsterismMatchOptions {
+  /** Search radius in (r1, r2) feature space (default: 0.025) */
+  featureTolerance?: number;
+  /** Maximum moment-of-inertia difference (default: 0.015) */
+  momentTolerance?: number;
+  /** Maximum relative scale difference across agreeing triangles (default: 0.08) */
+  scaleToleranceRatio?: number;
+  /** Maximum pairwise angular separation residual in degrees (default: 0.75) */
+  angularErrorThresholdDeg?: number;
+  /** Minimum number of verified star correspondences required (default: 3) */
+  minInlierStars?: number;
+  /** Minimum plausible camera plate scale in px/deg (default: 4.0) */
+  minScalePxPerDeg?: number;
+  /** Maximum plausible camera plate scale in px/deg (default: 150.0) */
+  maxScalePxPerDeg?: number;
+  /** Maximum number of brightest stars used to form asterisms (default: 20) */
+  maxObservedStars?: number;
+}
