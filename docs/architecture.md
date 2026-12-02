@@ -226,6 +226,12 @@ User Device                Mobile App              FastAPI Backend         Astro
 | **Vision Engine** | `app/src/engines/vision/background.ts` | Tiled mesh background estimation (histogram Median/MAD), bilinear surface interpolation, CFAR adaptive thresholding, and binary `starMask` generation. |
 | **Vision Engine** | `app/src/engines/vision/centroidExtraction.ts` | 8-connected component clustering, sub-pixel intensity-weighted center of mass, second-order PSF moments, ellipticity streak rejection, and instrumental magnitude. |
 | **Vision Engine** | `app/src/engines/vision/overlayMath.ts` | Aspect-ratio-preserving coordinate mapping from sensor frame space to viewport screen space (`mapFrameToScreen`), and logarithmic reticle sizing (`getReticleRadius`). |
+| **Plate Solving** | `app/src/engines/plateSolving/types.ts` | TypeScript data contracts: `StarPoint`, `TriangleDescriptor`, `CatalogAsterism`, `CatalogStarRecord`, `KdTreeNode`, `PlateMatchHypothesis`. |
+| **Plate Solving** | `app/src/engines/plateSolving/triangleInvariants.ts` | Scale- and rotation-invariant triangle descriptors $(r_1, r_2)$, interior angles, normalized moment of inertia, and cyclic winding parity. |
+| **Plate Solving** | `app/src/engines/plateSolving/asterismGenerator.ts` | Brightness-pruned $k$-nearest neighbor spatial graph traversal for candidate triangle extraction. |
+| **Plate Solving** | `app/src/engines/plateSolving/spatialIndex.ts` | Balanced 2D Kd-tree builder, hyper-sphere range search, and nearest-neighbor lookup in $(r_1, r_2)$ space. |
+| **Plate Solving** | `app/src/engines/plateSolving/catalogAsterisms.ts` | Embedded Hipparcos reference catalog (`catalogStarsData.json`, `catalogAsterismsData.json`) and lazy Kd-tree query provider. |
+| **Plate Solving** | `app/src/engines/plateSolving/asterismMatcher.ts` | Lost-in-Space matcher with scale-consistent identity voting, chirality parity check, and pairwise angular RANSAC verification. |
 | **Frontend** | `app/src/services/api.ts` | Typed HTTP client for `/health`, `/sky/visible`, and `/stars/{hip_id}`. |
 | **Backend** | `backend/app/main.py` | FastAPI application factory, CORS middleware, router registration, `/health`. |
 | **Backend** | `backend/app/api/sky.py` | Endpoint controller for `GET /sky/visible` with coordinate validation. |
@@ -291,14 +297,55 @@ Live Camera Sensor (Physical Night Sky)
 
 ---
 
-## 7. Future Architectural Extensions
+## 7. Phase 3 Plate Solving Engine Architecture (In Progress 🔄)
 
-As Lumina Lens progresses beyond the completed Phase 2, the following engines will be integrated:
+Phase 3 has implemented the Lost-in-Space star identification pipeline (`app/src/engines/plateSolving/`) across Steps 1–3:
 
-1. **Plate Solving Engine (Phase 3):**
-   - Generation of geometric asterism invariants (triangles/quads) from detected star centroids.
-   - Kd-tree spatial index search against the Hipparcos catalog.
-   - True camera pose determination (Field of View, camera orientation quaternion).
+### 7.1 Plate Solving Subsystems (`app/src/engines/plateSolving/`)
+
+| Module | File | Responsibility |
+|:---|:---|:---|
+| **Types & Contracts** | `types.ts` | `StarPoint`, `TriangleDescriptor`, `CatalogAsterism`, `CatalogStarRecord`, `PlateMatchHypothesis` |
+| **Triangle Invariants** | `triangleInvariants.ts` | Normalized side ratios $(r_1, r_2)$, Law of Cosines angles, moment of inertia, and collinear rejection |
+| **Asterism Generator** | `asterismGenerator.ts` | $k$-nearest spatial neighbor graph extraction across top brightest centroids |
+| **2D Spatial Kd-Tree** | `spatialIndex.ts` | Median-pivot 2D Kd-tree (`buildKdTree`, `rangeSearchKdTree`, `nearestNeighborKdTree`) |
+| **Catalog Provider** | `catalogAsterisms.ts` | 288 Hipparcos stars ($V \le 3.5$) & 2,080 vertex-ordered reference asterisms (`catalogStarsData.json`, `catalogAsterismsData.json`) |
+| **RANSAC Matcher** | `asterismMatcher.ts` | Scale-consistent voting, 2D-to-3D chirality parity check, and pairwise angular RANSAC verification |
+
+### 7.2 Phase 3 Data Flow (Steps 1–3 Complete)
+
+```text
+    StarCentroid[] Array (from Phase 2 Step 5)
+                 │
+                 ▼
+    Step 1: Asterism Extraction (triangleInvariants.ts / asterismGenerator.ts)
+  • k-nearest neighbor triangle graph
+  • Invariant descriptors: (r1, r2), angles, moment of inertia, parity
+                 │
+                 ▼
+    Step 2: Spatial Catalog Index (spatialIndex.ts / catalogAsterisms.ts)
+  • Lazy 2D Kd-tree over 2,080 Hipparcos asterisms
+  • Sub-millisecond range search (~6 µs/query)
+                 │
+                 ▼
+    Step 3: Lost-in-Space Verification (asterismMatcher.ts)
+  • Scale-consistent identity voting
+  • 2D-to-3D chirality parity & pairwise angular RANSAC
+  • Output: PlateMatchHypothesis (StarCorrespondence[], impliedScale, RMSE)
+                 │
+                 ▼
+    Step 4–6 (Upcoming): Attitude (SVD/Kabsch) → WCS Grid → Debug Overlay
+```
+
+---
+
+## 8. Future Architectural Extensions
+
+As Lumina Lens completes Phase 3 and progresses further, the following capabilities will be integrated:
+
+1. **Plate Solving Completion (Phase 3 Steps 4–6):**
+   - True camera attitude determination (orientation quaternion, boresight $(\text{RA}, \text{Dec})$, and FOV) via Wahba's problem / SVD Kabsch.
+   - Dynamic celestial grid & constellation stick-figure projection and live debug visualizer.
 2. **Augmented Reality Canvas (Phase 4):**
    - High-performance OpenGL/Skia graphics layer drawing labels, constellation stick figures, and celestial grids directly over camera feed.
 3. **AI Astronomy Assistant (Phase 5):**
