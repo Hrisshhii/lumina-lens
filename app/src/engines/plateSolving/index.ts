@@ -8,3 +8,4 @@ export * from "./asterismGenerator";
 export * from "./spatialIndex";
 export * from "./catalogAsterisms";
 export * from "./asterismMatcher";
+export * from "./attitudeSolver";
