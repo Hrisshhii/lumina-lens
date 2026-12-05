@@ -18,7 +18,7 @@ In Phase 1, we calculated topocentric positions from ephemeris tables and sensor
    Pre-compute reference asterisms from the Hipparcos catalog and index them into a compact Kd-tree / spatial hash grid for sub-millisecond lookup.
 3. [x] **Step 3: Asterism Matching & Lost-in-Space Hypothesis Verification (Completed ✅):**  
    Implement geometric hash querying, nearest-neighbor matching, and voting/RANSAC hypothesis testing to filter out false pairings and identify true matches.
-4. [ ] **Step 4: Camera Attitude Determination & WCS Astrometric Calibration:**  
+4. [x] **Step 4: Camera Attitude Determination & WCS Astrometric Calibration (Completed ✅):**  
    Calculate the camera attitude matrix / quaternion using the Davenport q-method / Wahba's problem (SVD/Kabsch algorithm) and solve true Field of View (FOV).
 5. [ ] **Step 5: Dynamic Celestial Grid & Constellation Projection:**  
    Project World Coordinate System (WCS) celestial coordinate grids and constellation asterism lines onto the live camera sensor plane.

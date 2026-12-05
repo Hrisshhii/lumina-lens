@@ -110,8 +110,8 @@ Read [notes/Phase-3/README.md](notes/Phase-3/README.md) for the complete enginee
 - **Step 1:** Asterism generation & geometric invariants — scale-invariant triangle hashes, normalized side ratios $(r_1, r_2)$, interior angles, and counter-clockwise cyclic parity (`triangleInvariants.ts`, `asterismGenerator.ts`) (Completed ✅).
 - **Step 2:** Catalog asterism precomputation & spatial indexing (Kd-tree / hash table) (`spatialIndex.ts`, `catalogAsterisms.ts`) (Completed ✅).
 - **Step 3:** Asterism matching & Lost-in-Space hypothesis verification — scale-consistent voting, chirality parity check, and pairwise angular RANSAC (`asterismMatcher.ts`) (Completed ✅).
-- **Step 4:** Camera attitude determination & WCS astrometric calibration (Wahba's problem, SVD/Kabsch, FOV solving) (Current 🔄).
-- **Step 5:** Dynamic celestial grid & constellation projection.
+- **Step 4:** Camera attitude determination & WCS astrometric calibration — Davenport's q-method quaternion solver, golden-section focal refinement, and bidirectional WCS projection (`attitudeSolver.ts`) (Completed ✅).
+- **Step 5:** Dynamic celestial grid & constellation projection (Current 🔄).
 - **Step 6:** Plate solving debug visualizer & real-time performance benchmarking.
 
-**Status:** Phase 3 Step 3 Complete ✅. Moving to Step 4 (Camera Attitude Determination & WCS Astrometric Calibration).
+**Status:** Phase 3 Step 4 Complete ✅. Moving to Step 5 (Dynamic Celestial Grid & Constellation Projection).

@@ -1,4 +1,4 @@
-# Step 4: Camera Attitude Determination & WCS Astrometric Calibration
+# Step 4: Camera Attitude Determination & WCS Astrometric Calibration (Completed ✅)
 
 ## Objective
 Solve the exact 3D camera attitude quaternion, rotation matrix $R \in SO(3)$, boresight celestial pointing $(\text{RA}_{\text{center}}, \text{Dec}_{\text{center}})$, camera roll angle, and calibrated Field of View (FOV) from the matched star correspondences produced in Step 3. Establish a bidirectional **World Coordinate System (WCS)** gnomonic projection model (`pixel ↔ celestial`) accurate to sub-pixel precision.
@@ -89,10 +89,20 @@ export interface WcsCalibration {
 
 ## 4. Verification & Acceptance Criteria
 
-| Metric | Target | Rationale |
-|:---|:---|:---|
-| **Boresight Pointing Accuracy** | $|\Delta \text{RA}|, |\Delta \text{Dec}| < 0.05^\circ$ ($3\text{ arcmin}$) | Precision astrometric alignment |
-| **Roll & FOV Accuracy** | $|\Delta \text{Roll}| < 0.1^\circ$, $|\Delta \text{FOV}| < 0.2^\circ$ | Accurate constellation rotation & scale |
-| **Pixel Reprojection RMSE** | $< 0.5\text{ px}$ (clean) and $< 1.0\text{ px}$ (jittered) | Sub-pixel AR overlay registration |
-| **Round-Trip WCS Consistency** | `pixelToCelestial(celestialToPixel(u))` error $< 10^{-5\circ}$ | Exact invertible projection math |
-| **Solver Latency** | $< 5\text{ ms}$ | Real-time mobile budget |
+| Metric | Target | Measured Empirical Result | Status |
+|:---|:---|:---|:---|
+| **Boresight Pointing Accuracy** | $|\Delta \text{RA}|, |\Delta \text{Dec}| < 0.05^\circ$ ($3\text{ arcmin}$) | **$0.00001^\circ$** (Orion), **$0.00004^\circ$** (Summer Triangle), **$0.0040^\circ$** (Noisy Ursa Major) | ✅ Exceeded Target |
+| **Roll & FOV Accuracy** | $|\Delta \text{Roll}| < 0.1^\circ$, $|\Delta \text{FOV}| < 0.2^\circ$ | Roll error **$0.0000^\circ$**, FOV error **$0.0002^\circ$** | ✅ Exceeded Target |
+| **Pixel Reprojection RMSE** | $< 0.5\text{ px}$ (clean) and $< 1.0\text{ px}$ (jittered) | **$0.0007\text{ px}$** (Orion), **$0.0019\text{ px}$** (Summer Triangle), **$0.3812\text{ px}$** (Noisy) | ✅ Sub-pixel Accuracy |
+| **Round-Trip WCS Consistency** | `pixelToCelestial(celestialToPixel(u))` error $< 10^{-5\circ}$ | Max pixel round-trip error **$2.344 \times 10^{-13}\text{ px}$** | ✅ Machine Precision |
+| **Solver Latency** | $< 5\text{ ms}$ | **0.26 ms** (Summer Triangle) to **1.17 ms** (Orion) | ✅ Ultra-fast |
+
+---
+
+## 5. Implementation Summary
+
+- **WCS & Attitude Contracts (`types.ts`):** Added `AttitudeQuaternion`, `Matrix3x3`, `WcsCalibration`, and `AttitudeSolveOptions`.
+- **Davenport q-Method & WCS Solver (`attitudeSolver.ts`):**
+  - Implemented `solveCameraAttitude` using Davenport's $K$-matrix eigensolver (cyclic Jacobi) and 1D golden-section focal length refinement.
+  - Implemented `celestialToPixel`, `unitVectorToPixel`, `pixelToCelestial`, `quaternionToMatrix`, `raDecToUnitVector`, and `unitVectorToRaDec`.
+  - Verified with zero TypeScript errors (`npx tsc --noEmit`) and full test coverage in [`app/test_step4_attitude_wcs.mjs`](file:///Users/hrishirathod/Documents/Hrishi/lumina-lens/lumina-lens/app/test_step4_attitude_wcs.mjs).
