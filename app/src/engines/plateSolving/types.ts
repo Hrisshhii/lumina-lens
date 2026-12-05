@@ -134,3 +134,48 @@ export interface AsterismMatchOptions {
   /** Maximum number of brightest stars used to form asterisms (default: 20) */
   maxObservedStars?: number;
 }
+
+/**
+ * Step 4: Camera Attitude Determination & WCS Astrometric Calibration Contracts
+ */
+
+export interface AttitudeQuaternion {
+  x: number;
+  y: number;
+  z: number;
+  w: number;
+}
+
+export type Matrix3x3 = [
+  [number, number, number],
+  [number, number, number],
+  [number, number, number]
+];
+
+export interface WcsCalibration {
+  solved: boolean;
+  centerRaDeg: number;
+  centerDecDeg: number;
+  rollDeg: number;
+  fovXDeg: number;
+  fovYDeg: number;
+  focalLengthPx: number;
+  plateScalePxPerDeg: number;
+  principalPoint: { x: number; y: number };
+  frameWidth: number;
+  frameHeight: number;
+  quaternion: AttitudeQuaternion;
+  /** 3x3 row-major rotation matrix mapping celestial unit vector -> camera frame */
+  rotationMatrix: Matrix3x3;
+  reprojectionRmsePx: number;
+  executionTimeMs: number;
+}
+
+export interface AttitudeSolveOptions {
+  /** Override principal point (defaults to frameWidth / 2, frameHeight / 2) */
+  principalPoint?: { x: number; y: number };
+  /** Refine focal length via 1D golden-section search (default: true) */
+  refineFocalLength?: boolean;
+  /** Relative focal length search bounds (default: 0.15 => +/- 15%) */
+  focalSearchRangeRatio?: number;
+}
