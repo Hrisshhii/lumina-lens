@@ -179,3 +179,55 @@ export interface AttitudeSolveOptions {
   /** Relative focal length search bounds (default: 0.15 => +/- 15%) */
   focalSearchRangeRatio?: number;
 }
+
+/**
+ * Step 5: Dynamic Celestial Grid & Constellation Projection Contracts
+ */
+
+export interface ProjectedCatalogStar {
+  hip: number;
+  name?: string;
+  mag: number;
+  raDeg: number;
+  decDeg: number;
+  x: number;
+  y: number;
+}
+
+export interface ProjectedLineSegment {
+  x1: number;
+  y1: number;
+  x2: number;
+  y2: number;
+}
+
+export interface ProjectedGridLine {
+  type: "ra" | "dec";
+  valueDeg: number;
+  label: string;
+  segments: ProjectedLineSegment[];
+}
+
+export interface ProjectedConstellation {
+  name: string;
+  segments: ProjectedLineSegment[];
+  labelPosition: { x: number; y: number } | null;
+}
+
+export interface CelestialProjectionOptions {
+  /** Include RA/Dec coordinate grid lines (default: true) */
+  includeGrid?: boolean;
+  /** Include constellation stick figures (default: true) */
+  includeConstellations?: boolean;
+  /** Override RA grid spacing in degrees (default: adaptive 10° or 15°) */
+  raStepDeg?: number;
+  /** Override Dec grid spacing in degrees (default: adaptive 10° or 15°) */
+  decStepDeg?: number;
+}
+
+export interface CelestialProjectionResult {
+  catalogStars: ProjectedCatalogStar[];
+  gridLines: ProjectedGridLine[];
+  constellations: ProjectedConstellation[];
+  executionTimeMs: number;
+}
