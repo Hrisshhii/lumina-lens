@@ -20,7 +20,7 @@ In Phase 1, we calculated topocentric positions from ephemeris tables and sensor
    Implement geometric hash querying, nearest-neighbor matching, and voting/RANSAC hypothesis testing to filter out false pairings and identify true matches.
 4. [x] **Step 4: Camera Attitude Determination & WCS Astrometric Calibration (Completed ✅):**  
    Calculate the camera attitude matrix / quaternion using the Davenport q-method / Wahba's problem (SVD/Kabsch algorithm) and solve true Field of View (FOV).
-5. [ ] **Step 5: Dynamic Celestial Grid & Constellation Projection:**  
+5. [x] **Step 5: Dynamic Celestial Grid & Constellation Projection (Completed ✅):**  
    Project World Coordinate System (WCS) celestial coordinate grids and constellation asterism lines onto the live camera sensor plane.
 6. [ ] **Step 6: Plate Solving Debug Visualizer & Real-Time Performance Benchmarking:**  
    Render interactive plate-solving match vectors, matched catalog overlays, and runtime diagnostics HUD on top of the live viewfinder.

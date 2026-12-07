@@ -36,7 +36,8 @@ research/
 │       ├── step-1: asterism generation & geometric invariants.md
 │       ├── step-2: catalog asterism precomputation & spatial indexing.md
 │       ├── step-3: asterism matching & hypothesis verification.md
-│       └── step-4: camera attitude & wcs calibration.md
+│       ├── step-4: camera attitude & wcs calibration.md
+│       └── step-5: dynamic celestial grid & constellation projection.md
 ├── Backend-Architecture-analysis.md # Detailed backend subsystem analysis
 ├── Frontend-Architecture-analysis.md # Detailed frontend subsystem analysis
 └── Frontend-Bankend-comms-analysis.md # API contracts & integration analysis
@@ -112,7 +113,7 @@ Read [notes/Phase-3/README.md](notes/Phase-3/README.md) for the complete enginee
 - **Step 2:** Catalog asterism precomputation & spatial indexing (Kd-tree / hash table) (`spatialIndex.ts`, `catalogAsterisms.ts`) (Completed ✅).
 - **Step 3:** Asterism matching & Lost-in-Space hypothesis verification — scale-consistent voting, chirality parity check, and pairwise angular RANSAC (`asterismMatcher.ts`) (Completed ✅).
 - **Step 4:** Camera attitude determination & WCS astrometric calibration — Davenport's q-method quaternion solver, golden-section focal refinement, and bidirectional WCS projection (`attitudeSolver.ts`) (Completed ✅).
-- **Step 5:** Dynamic celestial grid & constellation projection (Current 🔄).
-- **Step 6:** Plate solving debug visualizer & real-time performance benchmarking.
+- **Step 5:** Dynamic celestial grid & constellation projection — Cohen-Sutherland viewport clipping, adaptive RA/Dec grid lines, and constellation stick figures (`celestialProjection.ts`) (Completed ✅).
+- **Step 6:** Plate solving debug visualizer & real-time performance benchmarking (Current 🔄).
 
-**Status:** Phase 3 Step 4 Complete ✅. Moving to Step 5 (Dynamic Celestial Grid & Constellation Projection).
+**Status:** Phase 3 Step 5 Complete ✅. Moving to Step 6 (Plate Solving Debug Visualizer & Real-Time Performance Benchmarking).

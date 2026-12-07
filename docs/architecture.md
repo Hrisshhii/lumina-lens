@@ -233,6 +233,7 @@ User Device                Mobile App              FastAPI Backend         Astro
 | **Plate Solving** | `app/src/engines/plateSolving/catalogAsterisms.ts` | Embedded Hipparcos reference catalog (`catalogStarsData.json`, `catalogAsterismsData.json`) and lazy Kd-tree query provider. |
 | **Plate Solving** | `app/src/engines/plateSolving/asterismMatcher.ts` | Lost-in-Space matcher with scale-consistent identity voting, chirality parity check, and pairwise angular RANSAC verification. |
 | **Plate Solving** | `app/src/engines/plateSolving/attitudeSolver.ts` | Davenport's q-method quaternion solver, golden-section focal refinement, boresight/roll/FOV extraction, and bidirectional WCS gnomonic transforms. |
+| **Plate Solving** | `app/src/engines/plateSolving/celestialProjection.ts` | Adaptive equatorial RA/Dec grid, constellation stick-figure projection, and Cohen-Sutherland viewport clipping. |
 | **Frontend** | `app/src/services/api.ts` | Typed HTTP client for `/health`, `/sky/visible`, and `/stars/{hip_id}`. |
 | **Backend** | `backend/app/main.py` | FastAPI application factory, CORS middleware, router registration, `/health`. |
 | **Backend** | `backend/app/api/sky.py` | Endpoint controller for `GET /sky/visible` with coordinate validation. |
@@ -300,7 +301,7 @@ Live Camera Sensor (Physical Night Sky)
 
 ## 7. Phase 3 Plate Solving Engine Architecture (In Progress 🔄)
 
-Phase 3 has implemented the Lost-in-Space star identification and WCS calibration pipeline (`app/src/engines/plateSolving/`) across Steps 1–4:
+Phase 3 has implemented the Lost-in-Space star identification, WCS calibration, and celestial projection pipeline (`app/src/engines/plateSolving/`) across Steps 1–5:
 
 ### 7.1 Plate Solving Subsystems (`app/src/engines/plateSolving/`)
 
@@ -313,8 +314,9 @@ Phase 3 has implemented the Lost-in-Space star identification and WCS calibratio
 | **Catalog Provider** | `catalogAsterisms.ts` | 288 Hipparcos stars ($V \le 3.5$) & 2,080 vertex-ordered reference asterisms (`catalogStarsData.json`, `catalogAsterismsData.json`) |
 | **RANSAC Matcher** | `asterismMatcher.ts` | Scale-consistent voting, 2D-to-3D chirality parity check, and pairwise angular RANSAC verification |
 | **Attitude & WCS** | `attitudeSolver.ts` | Davenport's q-method quaternion solver, focal refinement, and `celestialToPixel` / `pixelToCelestial` WCS transforms |
+| **Celestial Projection** | `celestialProjection.ts` | Adaptive equatorial grid, constellation stick-figures, and Cohen-Sutherland viewport clipping |
 
-### 7.2 Phase 3 Data Flow (Steps 1–4 Complete)
+### 7.2 Phase 3 Data Flow (Steps 1–5 Complete)
 
 ```text
     StarCentroid[] Array (from Phase 2 Step 5)
@@ -342,7 +344,12 @@ Phase 3 has implemented the Lost-in-Space star identification and WCS calibratio
   • Bidirectional gnomonic WCS (pixel ↔ celestial)
                  │
                  ▼
-    Step 5–6 (Upcoming): Celestial Grid & Constellation Projection → Debug Overlay
+    Step 5: Celestial Grid & Constellation Projection (celestialProjection.ts)
+  • Clipped RA/Dec coordinate grid & constellation stick figures
+  • In-frame Hipparcos catalog star positions
+                 │
+                 ▼
+    Step 6 (Upcoming): Plate Solving Debug Visualizer & Viewfinder Integration
 ```
 
 ---
