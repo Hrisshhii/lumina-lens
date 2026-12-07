@@ -70,11 +70,10 @@ export const CONSTELLATION_STICK_FIGURES: Array<{
   {
     name: "Cygnus",
     edges: [
-      [100453, 100453], // Deneb anchor
       [100453, 102098],
       [95947, 102488],
       [97165, 104732],
-    ].filter(([a, b]) => a !== b),
+    ],
   },
   {
     name: "Leo",
