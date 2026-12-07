@@ -9,3 +9,4 @@ export * from "./spatialIndex";
 export * from "./catalogAsterisms";
 export * from "./asterismMatcher";
 export * from "./attitudeSolver";
+export * from "./celestialProjection";
