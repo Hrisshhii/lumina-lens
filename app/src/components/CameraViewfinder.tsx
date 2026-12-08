@@ -4,7 +4,9 @@ import { CameraView, CameraType, useCameraPermissions } from "expo-camera";
 import { DeviceOrientation } from "../engines/sensor";
 import { Star } from "../services/api";
 import {CapturedFrame,FrameResolutionPreset,PreprocessingResult,SegmentationResult,StarCentroid,CentroidExtractionResult,acquireCameraFrame,createSyntheticFrame,preprocessFrame,segmentLuminanceFrame,extractStarCentroids,generateSyntheticRgba,BENCHMARK_ASTERISMS,} from "../engines/vision";
+import { solvePlate, type PlateSolveResult } from "../engines/plateSolving";
 import StarOverlay from "./StarOverlay";
+import PlateSolveOverlay from "./PlateSolveOverlay";
 
 interface CameraViewfinderProps {
   orientation: DeviceOrientation;
@@ -55,6 +57,11 @@ export default function CameraViewfinder({
   const [selectedStarCandidate, setSelectedStarCandidate] = useState<StarCentroid | null>(null);
   const [viewLayout, setViewLayout] = useState<{ width: number; height: number }>({ width: 0, height: 0 });
 
+  // Phase 3 Step 6: Plate Solving state
+  const [solvingPlate, setSolvingPlate] = useState(false);
+  const [plateSolveResult, setPlateSolveResult] = useState<PlateSolveResult | null>(null);
+  const [showPlateOverlay, setShowPlateOverlay] = useState(true);
+
   const toggleFacing = () => {
     setFacing((current) => (current === "back" ? "front" : "back"));
   };
@@ -69,6 +76,7 @@ export default function CameraViewfinder({
     setSegmentationResult(null);
     setCentroidResult(null);
     setSelectedStarCandidate(null);
+    setPlateSolveResult(null);
     try {
       const frame = await acquireCameraFrame(
         cameraRef,
@@ -93,6 +101,7 @@ export default function CameraViewfinder({
     setSegmentationResult(null);
     setCentroidResult(null);
     setSelectedStarCandidate(null);
+    setPlateSolveResult(null);
     const key = BENCHMARK_KEYS[benchmarkIndex];
     const frame = createSyntheticFrame(
       key,
@@ -110,6 +119,7 @@ export default function CameraViewfinder({
     setSegmentationResult(null);
     setCentroidResult(null);
     setSelectedStarCandidate(null);
+    setPlateSolveResult(null);
     setTimeout(() => {
       try {
         let rgba: Uint8ClampedArray;
@@ -150,6 +160,7 @@ export default function CameraViewfinder({
     setSegmenting(true);
     setCentroidResult(null);
     setSelectedStarCandidate(null);
+    setPlateSolveResult(null);
     setTimeout(() => {
       try {
         const result = segmentLuminanceFrame(preprocessedResult.buffer, {
@@ -170,6 +181,7 @@ export default function CameraViewfinder({
   const handleExtractCentroids = () => {
     if (!segmentationResult || extractingCentroids) return;
     setExtractingCentroids(true);
+    setPlateSolveResult(null);
     setTimeout(() => {
       try {
         const result = extractStarCentroids(
@@ -187,6 +199,26 @@ export default function CameraViewfinder({
         console.warn("[CameraViewfinder] Centroid extraction error:", err);
       } finally {
         setExtractingCentroids(false);
+      }
+    }, 10);
+  };
+
+  // Run Phase 3 Lost-in-Space Plate Solving Pipeline
+  const handleSolvePlate = () => {
+    if (!centroidResult || !latestFrame || solvingPlate) return;
+    setSolvingPlate(true);
+    setTimeout(() => {
+      try {
+        const result = solvePlate(
+          centroidResult.stars,
+          latestFrame.width,
+          latestFrame.height
+        );
+        setPlateSolveResult(result);
+      } catch (err) {
+        console.warn("[CameraViewfinder] Plate solving error:", err);
+      } finally {
+        setSolvingPlate(false);
       }
     }, 10);
   };
@@ -263,6 +295,18 @@ export default function CameraViewfinder({
           />
         </CameraView>
       </View>
+
+      {/* Phase 3 Step 6: Plate Solving Celestial & Constellation Overlay */}
+      {showPlateOverlay && plateSolveResult?.solved && latestFrame && viewLayout.width > 0 && (
+        <PlateSolveOverlay
+          solveResult={plateSolveResult}
+          frameWidth={latestFrame.width}
+          frameHeight={latestFrame.height}
+          viewWidth={viewLayout.width}
+          viewHeight={viewLayout.height}
+          nightMode={nightMode}
+        />
+      )}
 
       {/* Phase 2 Step 6: Star Candidate Debug Overlay */}
       {showStarOverlay && centroidResult && latestFrame && viewLayout.width > 0 && (
@@ -479,6 +523,60 @@ export default function CameraViewfinder({
                         <Text style={styles.centroidStatsText}>
                           {centroidResult.stars.length} stars resolved • Top Flux: {centroidResult.stars[0]?.flux ?? 0}
                         </Text>
+
+                        {/* Phase 3 Plate Solving Action & Diagnostics */}
+                        <View style={styles.plateSolveBox}>
+                          {!plateSolveResult ? (
+                            <TouchableOpacity
+                              style={[styles.plateSolveBtn, nightMode && styles.nightModeButton]}
+                              onPress={handleSolvePlate}
+                              disabled={solvingPlate}
+                              activeOpacity={0.7}
+                            >
+                              {solvingPlate ? (
+                                <ActivityIndicator size="small" color="#c084fc" />
+                              ) : (
+                                <Text style={styles.plateSolveBtnText}>🧭 Solve Plate (Phase 3)</Text>
+                              )}
+                            </TouchableOpacity>
+                          ) : (
+                            <View>
+                              <View style={styles.metricsRow}>
+                                <View style={plateSolveResult.solved ? styles.plateBadge : styles.plateFailBadge}>
+                                  <Text style={plateSolveResult.solved ? styles.plateBadgeText : styles.plateFailText}>
+                                    {plateSolveResult.solved
+                                      ? `🧭 Solved (${plateSolveResult.totalTimeMs.toFixed(1)}ms)`
+                                      : "🧭 No Sky Match"}
+                                  </Text>
+                                </View>
+                                {plateSolveResult.solved && (
+                                  <TouchableOpacity
+                                    style={[
+                                      styles.overlayToggleBtn,
+                                      showPlateOverlay && styles.overlayToggleBtnActive,
+                                      nightMode && styles.nightModeButton,
+                                    ]}
+                                    onPress={() => setShowPlateOverlay((prev) => !prev)}
+                                    activeOpacity={0.7}
+                                  >
+                                    <Text style={[styles.overlayToggleBtnText, nightMode && styles.redText]}>
+                                      {showPlateOverlay ? "🌌 Hide Sky" : "🌌 Show Sky"}
+                                    </Text>
+                                  </TouchableOpacity>
+                                )}
+                              </View>
+                              {plateSolveResult.solved && plateSolveResult.wcs ? (
+                                <Text style={styles.plateStatsText}>
+                                  RA {plateSolveResult.wcs.centerRaDeg.toFixed(1)}° • Dec {plateSolveResult.wcs.centerDecDeg.toFixed(1)}° • FOV {plateSolveResult.wcs.fovXDeg.toFixed(1)}° • {plateSolveResult.hypothesis.inlierCount}★ ({plateSolveResult.wcs.reprojectionRmsePx}px)
+                                </Text>
+                              ) : (
+                                <Text style={styles.plateStatsText}>
+                                  Matched {plateSolveResult.hypothesis.inlierCount} stars (need ≥ 5 bright catalog stars)
+                                </Text>
+                              )}
+                            </View>
+                          )}
+                        </View>
 
                         {/* Selected Star Candidate Inspector Badge (Step 6) */}
                         {selectedStarCandidate && (
@@ -1069,6 +1167,60 @@ const styles = StyleSheet.create({
     fontSize: 8.5,
     color: "#cbd5e1",
     lineHeight: 12,
+  },
+  plateSolveBox: {
+    marginTop: 4,
+    paddingTop: 4,
+    borderTopWidth: 1,
+    borderTopColor: "rgba(148, 163, 184, 0.15)",
+  },
+  plateSolveBtn: {
+    alignSelf: "flex-start",
+    backgroundColor: "rgba(168, 85, 247, 0.30)",
+    borderWidth: 1,
+    borderColor: "#a855f7",
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+    borderRadius: 6,
+  },
+  plateSolveBtnText: {
+    fontSize: 9,
+    fontWeight: "700",
+    color: "#e9d5ff",
+  },
+  plateBadge: {
+    alignSelf: "flex-start",
+    backgroundColor: "rgba(168, 85, 247, 0.22)",
+    borderColor: "#a855f7",
+    borderWidth: 1,
+    paddingHorizontal: 6,
+    paddingVertical: 1,
+    borderRadius: 4,
+  },
+  plateBadgeText: {
+    fontSize: 9,
+    fontWeight: "700",
+    color: "#d8b4fe",
+  },
+  plateFailBadge: {
+    alignSelf: "flex-start",
+    backgroundColor: "rgba(239, 68, 68, 0.2)",
+    borderColor: "#ef4444",
+    borderWidth: 1,
+    paddingHorizontal: 6,
+    paddingVertical: 1,
+    borderRadius: 4,
+  },
+  plateFailText: {
+    fontSize: 9,
+    fontWeight: "700",
+    color: "#fca5a5",
+  },
+  plateStatsText: {
+    fontSize: 8.5,
+    color: "#e9d5ff",
+    marginTop: 2,
+    fontWeight: "500",
   },
   // Bottom Controls
   bottomBarContainer: {
