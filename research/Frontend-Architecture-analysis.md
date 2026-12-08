@@ -70,7 +70,7 @@
 - **`overlayMath.ts`**: Aspect-ratio-preserving coordinate mapping (`mapFrameToScreen`) and logarithmic reticle sizing (`getReticleRadius`).
 - **`index.ts`**: Barrel file re-exporting all vision engine modules.
 
-### 7. `app/src/engines/plateSolving/` — Plate Solving Engine (Phase 3 — Steps 1–5 Complete)
+### 7. `app/src/engines/plateSolving/` — Plate Solving Engine (Phase 3 — Completed ✅)
 - **`types.ts`**: TypeScript contracts for `StarPoint`, `TriangleDescriptor`, `CatalogAsterism`, `CatalogStarRecord`, `KdTreeNode`, `StarCorrespondence`, `PlateMatchHypothesis`, `WcsCalibration`, and `CelestialProjectionResult`.
 - **`triangleInvariants.ts`**: Scale- and rotation-invariant triangle descriptors $(r_1, r_2)$, Law of Cosines interior angles, normalized moment of inertia, and collinear rejection.
 - **`asterismGenerator.ts`**: Brightness-pruned $k$-nearest neighbor spatial graph traversal for candidate triangle generation.
@@ -79,6 +79,7 @@
 - **`asterismMatcher.ts`**: Lost-in-Space matcher using scale-consistent voting, 2D-to-3D chirality parity checks, and pairwise angular RANSAC consensus.
 - **`attitudeSolver.ts`**: Davenport's q-method quaternion solver, golden-section focal length refinement, boresight/roll/FOV extraction, and bidirectional WCS gnomonic transforms (`celestialToPixel`, `pixelToCelestial`).
 - **`celestialProjection.ts`**: Adaptive equatorial $(\text{RA}, \text{Dec})$ grid lines, 9 embedded constellation stick-figures, and Cohen-Sutherland viewport clipping (`projectCelestialOverlay`).
+- **`plateSolver.ts`**: Unified `solvePlate` orchestrator combining Steps 1–5 for `CameraViewfinder.tsx` and `PlateSolveOverlay.tsx`.
 - **`index.ts`**: Barrel file re-exporting all plate solving modules.
 
 ### 8. `app/src/services/api.ts` — API Client
@@ -108,7 +109,7 @@
 | **Camera Integration (Phase 2)** | None | ✅ **Resolved.** `expo-camera` live viewfinder with `CameraViewfinder.tsx`, dark vision red mode, sensor HUD, astronomical crosshair reticle, and 3-way view switcher. |
 | **Vision Engine Pipeline (Phase 2)** | None | ✅ **Resolved.** Complete 6-step pipeline: Frame Acquisition → Preprocessing → Background Estimation → Centroid Extraction → Debug Overlay, all in `app/src/engines/vision/`. |
 | **Star Candidate Overlay (Phase 2)** | None | ✅ **Resolved.** Interactive `StarOverlay.tsx` with sub-pixel reticles, touch inspection, flux-based sizing, and Red Night Vision compliance. |
-| **Plate Solving Engine (Phase 3 Steps 1–5)** | None | 🔄 **In Progress.** Triangle invariants, 2D Kd-tree catalog index, Lost-in-Space RANSAC matcher, Davenport WCS attitude solver, and celestial grid/constellation projection complete in `app/src/engines/plateSolving/`. |
+| **Plate Solving Engine (Phase 3)** | None | ✅ **Resolved.** Complete 6-step Lost-in-Space plate solver (`app/src/engines/plateSolving/`) with `PlateSolveOverlay.tsx` and `CameraViewfinder.tsx` integration. |
 
 ---
 
