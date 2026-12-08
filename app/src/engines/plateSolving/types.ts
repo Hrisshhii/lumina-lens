@@ -231,3 +231,21 @@ export interface CelestialProjectionResult {
   constellations: ProjectedConstellation[];
   executionTimeMs: number;
 }
+
+/**
+ * Step 6: End-to-End Plate Solver Pipeline Contracts
+ */
+
+export interface PlateSolveOptions {
+  matchOptions?: AsterismMatchOptions;
+  attitudeOptions?: AttitudeSolveOptions;
+  projectionOptions?: CelestialProjectionOptions;
+}
+
+export interface PlateSolveResult {
+  solved: boolean;
+  hypothesis: PlateMatchHypothesis;
+  wcs: WcsCalibration | null;
+  projection: CelestialProjectionResult | null;
+  totalTimeMs: number;
+}
