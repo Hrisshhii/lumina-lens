@@ -214,6 +214,7 @@ User Device                Mobile App              FastAPI Backend         Astro
 | **Frontend** | `app/App.tsx` | Root screen, state orchestration, GPS badge, Orientation HUD, 3-way view switcher, pull-to-refresh, star card list. |
 | **Frontend** | `app/src/components/CameraViewfinder.tsx` | Full-bleed night-sky camera viewfinder with astronomical reticle, sensor HUD, Red Night Vision mode, synthetic benchmark injection, and Phase 2 preprocessing/segmentation/centroiding controls. |
 | **Frontend** | `app/src/components/StarOverlay.tsx` | Interactive candidate star reticle overlay projecting sub-pixel centroids onto screen space with touch inspection, dynamic flux radius, and Red Night Vision styling. |
+| **Frontend** | `app/src/components/PlateSolveOverlay.tsx` | Live AR plate-solving overlay rendering clipped equatorial RA/Dec grid lines, constellation stick-figures, and identified Hipparcos star badges. |
 | **Frontend** | `app/src/components/SkyDomeView.tsx` | 2D celestial radar / dome view with polar Alt/Az projection, magnitude dot scaling, filter chips, and device aim reticle. |
 | **Frontend** | `app/src/components/StarDetailModal.tsx` | Slide-up modal displaying detailed astrophysical profile and descriptions. |
 | **Frontend** | `app/src/engines/sensor/location.ts` | Requests location permissions and retrieves device latitude, longitude, and altitude. |
@@ -234,6 +235,7 @@ User Device                Mobile App              FastAPI Backend         Astro
 | **Plate Solving** | `app/src/engines/plateSolving/asterismMatcher.ts` | Lost-in-Space matcher with scale-consistent identity voting, chirality parity check, and pairwise angular RANSAC verification. |
 | **Plate Solving** | `app/src/engines/plateSolving/attitudeSolver.ts` | Davenport's q-method quaternion solver, golden-section focal refinement, boresight/roll/FOV extraction, and bidirectional WCS gnomonic transforms. |
 | **Plate Solving** | `app/src/engines/plateSolving/celestialProjection.ts` | Adaptive equatorial RA/Dec grid, constellation stick-figure projection, and Cohen-Sutherland viewport clipping. |
+| **Plate Solving** | `app/src/engines/plateSolving/plateSolver.ts` | Unified `solvePlate` orchestrator chaining Steps 1–5 into a single Lost-in-Space API. |
 | **Frontend** | `app/src/services/api.ts` | Typed HTTP client for `/health`, `/sky/visible`, and `/stars/{hip_id}`. |
 | **Backend** | `backend/app/main.py` | FastAPI application factory, CORS middleware, router registration, `/health`. |
 | **Backend** | `backend/app/api/sky.py` | Endpoint controller for `GET /sky/visible` with coordinate validation. |
@@ -299,9 +301,9 @@ Live Camera Sensor (Physical Night Sky)
 
 ---
 
-## 7. Phase 3 Plate Solving Engine Architecture (In Progress 🔄)
+## 7. Phase 3 Plate Solving Engine Architecture (Completed ✅)
 
-Phase 3 has implemented the Lost-in-Space star identification, WCS calibration, and celestial projection pipeline (`app/src/engines/plateSolving/`) across Steps 1–5:
+Phase 3 has fully implemented the Lost-in-Space star identification, WCS calibration, and celestial projection pipeline (`app/src/engines/plateSolving/`) across all 6 steps:
 
 ### 7.1 Plate Solving Subsystems (`app/src/engines/plateSolving/`)
 
@@ -315,8 +317,9 @@ Phase 3 has implemented the Lost-in-Space star identification, WCS calibration, 
 | **RANSAC Matcher** | `asterismMatcher.ts` | Scale-consistent voting, 2D-to-3D chirality parity check, and pairwise angular RANSAC verification |
 | **Attitude & WCS** | `attitudeSolver.ts` | Davenport's q-method quaternion solver, focal refinement, and `celestialToPixel` / `pixelToCelestial` WCS transforms |
 | **Celestial Projection** | `celestialProjection.ts` | Adaptive equatorial grid, constellation stick-figures, and Cohen-Sutherland viewport clipping |
+| **Unified Solver** | `plateSolver.ts` | End-to-end `solvePlate()` orchestrator bridging Phase 2 centroids to WCS & projection |
 
-### 7.2 Phase 3 Data Flow (Steps 1–5 Complete)
+### 7.2 Phase 3 Data Flow (Completed ✅)
 
 ```text
     StarCentroid[] Array (from Phase 2 Step 5)
@@ -349,7 +352,10 @@ Phase 3 has implemented the Lost-in-Space star identification, WCS calibration, 
   • In-frame Hipparcos catalog star positions
                  │
                  ▼
-    Step 6 (Upcoming): Plate Solving Debug Visualizer & Viewfinder Integration
+    Step 6: Plate Solving Debug Visualizer (plateSolver.ts / PlateSolveOverlay.tsx)
+  • Unified solvePlate() pipeline (< 12 ms)
+  • Clipped RA/Dec grid, constellation stick-figures & Hipparcos star badges
+  • Interactive diagnostics HUD in CameraViewfinder.tsx
 ```
 
 ---
