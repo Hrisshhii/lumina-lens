@@ -127,10 +127,10 @@ Read [notes/Phase-3/README.md](notes/Phase-3/README.md) for the complete enginee
 ## ✨ Phase 4 Implementation Logs (Current 🔄)
 
 Read [notes/Phase-4/README.md](notes/Phase-4/README.md) for the complete engineering logs:
-- **Step 1:** Sensor-fused AR attitude tracking — GMST/LST conversion, ENU-to-ICRS quaternion construction, optical WCS bias calibration, and SLERP smoothing (`arAttitudeTracker.ts`) (In Progress 🔄).
-- **Step 2:** Expanded constellation stick-figure & metadata catalog.
+- **Step 1:** Sensor-fused AR attitude tracking — GMST/LST conversion, ENU-to-ICRS quaternion construction, optical WCS bias calibration, and SLERP smoothing (`arAttitudeTracker.ts`) (Completed ✅).
+- **Step 2:** Expanded constellation stick-figure & metadata catalog (Current 🔄).
 - **Step 3:** Magnitude-scaled AR projection engine.
 - **Step 4:** Interactive AR sky canvas & tap-to-inspect.
 - **Step 5:** Live viewfinder integration & Phase 4 verification.
 
-**Status:** Phase 4 Step 1 Active 🔄.
+**Status:** Phase 4 Step 1 Complete ✅. Moving to Step 2 (Expanded Constellation Stick-Figure & Metadata Catalog).
