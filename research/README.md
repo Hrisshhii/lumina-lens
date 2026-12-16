@@ -39,6 +39,9 @@ research/
 │       ├── step-4: camera attitude & wcs calibration.md
 │       ├── step-5: dynamic celestial grid & constellation projection.md
 │       └── step-6: plate solving debug visualizer.md
+│   └── Phase-4/                    # Augmented Reality & Constellations logs
+│       ├── README.md               # Phase 4 master overview & AR architecture
+│       └── step-1: sensor-fused ar attitude tracking.md
 ├── Backend-Architecture-analysis.md # Detailed backend subsystem analysis
 ├── Frontend-Architecture-analysis.md # Detailed frontend subsystem analysis
 └── Frontend-Bankend-comms-analysis.md # API contracts & integration analysis
@@ -117,4 +120,17 @@ Read [notes/Phase-3/README.md](notes/Phase-3/README.md) for the complete enginee
 - **Step 5:** Dynamic celestial grid & constellation projection — Cohen-Sutherland viewport clipping, adaptive RA/Dec grid lines, and constellation stick figures (`celestialProjection.ts`) (Completed ✅).
 - **Step 6:** Plate solving debug visualizer & end-to-end benchmarking — unified `solvePlate` orchestrator (`plateSolver.ts`), `PlateSolveOverlay.tsx`, `CameraViewfinder.tsx` integration, and full Vision → Plate Solve verification (`test_step6_plate_solver_e2e.mjs`) (Completed ✅).
 
-**Status:** Phase 3 Complete ✅. Transitioning to **Phase 4: Augmented Reality & Constellations**.
+**Status:** Phase 3 Complete ✅.
+
+---
+
+## ✨ Phase 4 Implementation Logs (Current 🔄)
+
+Read [notes/Phase-4/README.md](notes/Phase-4/README.md) for the complete engineering logs:
+- **Step 1:** Sensor-fused AR attitude tracking — GMST/LST conversion, ENU-to-ICRS quaternion construction, optical WCS bias calibration, and SLERP smoothing (`arAttitudeTracker.ts`) (In Progress 🔄).
+- **Step 2:** Expanded constellation stick-figure & metadata catalog.
+- **Step 3:** Magnitude-scaled AR projection engine.
+- **Step 4:** Interactive AR sky canvas & tap-to-inspect.
+- **Step 5:** Live viewfinder integration & Phase 4 verification.
+
+**Status:** Phase 4 Step 1 Active 🔄.
