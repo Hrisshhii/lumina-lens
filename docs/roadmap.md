@@ -79,8 +79,8 @@ This document outlines the multi-phase journey of **Lumina Lens**, from initial 
 
 **Objective:** Project real-time celestial graphics, constellation lines, and tappable object pins directly onto the live camera viewfinder.
 
-- [ ] **Step 1: Sensor-Fused AR Attitude Tracking (Current 🔄):** Fuse hardware sensors (`Alt`, `Az`, GPS, LST) with optical WCS locks via quaternion SLERP (`arAttitudeTracker.ts`).
-- [ ] **Step 2: Expanded Constellation Stick-Figure & Metadata Catalog:** Multi-hemisphere IAU constellation catalog with stick-figures and cultural/astrophysical metadata.
+- [x] **Step 1: Sensor-Fused AR Attitude Tracking (Completed ✅):** Fuse hardware sensors (`Alt`, `Az`, GPS, LST) with optical WCS locks via quaternion SLERP (`arAttitudeTracker.ts`).
+- [ ] **Step 2: Expanded Constellation Stick-Figure & Metadata Catalog (Current 🔄):** Multi-hemisphere IAU constellation catalog with stick-figures and cultural/astrophysical metadata.
 - [ ] **Step 3: Magnitude-Scaled AR Projection Engine:** Real-time projection of visible stars, constellation lines, horizon compass markers, and celestial grids.
 - [ ] **Step 4: Interactive AR Sky Canvas & Tap-to-Inspect:** High-performance AR overlay with magnitude-scaled glowing star pins and tap-to-open `StarDetailModal`.
 - [ ] **Step 5: Live Viewfinder Integration & Phase 4 Verification:** Full `CameraViewfinder.tsx` integration with AR toggles, Red Night Vision, and end-to-end tests.
