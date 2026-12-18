@@ -12,7 +12,7 @@ The primary goal of Phase 4 is:
 
 1. [x] **Step 1: Sensor-Fused AR Attitude Tracking (`arAttitudeTracker.ts`) (Completed ✅):**  
    Combine live device orientation (`Alt`, `Az`, `Roll`) and Local Sidereal Time (LST) with optical WCS plate-solving locks (`WcsCalibration`) using complementary quaternion SLERP fusion to eliminate compass drift while maintaining smooth 60 FPS tracking.
-2. [ ] **Step 2: Expanded Constellation Stick-Figure & Metadata Catalog (`constellationCatalog.ts`):**  
+2. [x] **Step 2: Expanded Constellation Stick-Figure & Metadata Catalog (`constellationCatalog.ts`) (Completed ✅):**  
    Provide an expanded multi-hemisphere IAU constellation catalog with stick-figure edge graphs, abbreviations, and astrophysical/cultural metadata.
 3. [ ] **Step 3: Magnitude-Scaled AR Projection Engine (`arProjectionEngine.ts`):**  
    Project visible catalog stars (sized by $V$ magnitude), constellation stick-figures, horizon cardinal markers (`N, E, S, W`), and celestial grids into clipped viewport space.
