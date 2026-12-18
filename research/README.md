@@ -41,7 +41,8 @@ research/
 │       └── step-6: plate solving debug visualizer.md
 │   └── Phase-4/                    # Augmented Reality & Constellations logs
 │       ├── README.md               # Phase 4 master overview & AR architecture
-│       └── step-1: sensor-fused ar attitude tracking.md
+│       ├── step-1: sensor-fused ar attitude tracking.md
+│       └── step-2: expanded constellation catalog.md
 ├── Backend-Architecture-analysis.md # Detailed backend subsystem analysis
 ├── Frontend-Architecture-analysis.md # Detailed frontend subsystem analysis
 └── Frontend-Bankend-comms-analysis.md # API contracts & integration analysis
@@ -128,9 +129,9 @@ Read [notes/Phase-3/README.md](notes/Phase-3/README.md) for the complete enginee
 
 Read [notes/Phase-4/README.md](notes/Phase-4/README.md) for the complete engineering logs:
 - **Step 1:** Sensor-fused AR attitude tracking — GMST/LST conversion, ENU-to-ICRS quaternion construction, optical WCS bias calibration, and SLERP smoothing (`arAttitudeTracker.ts`) (Completed ✅).
-- **Step 2:** Expanded constellation stick-figure & metadata catalog (Current 🔄).
-- **Step 3:** Magnitude-scaled AR projection engine.
+- **Step 2:** Expanded constellation stick-figure & metadata catalog — 24 multi-hemisphere constellations (101 validated Hipparcos edges) unified with `celestialProjection.ts` (`constellationCatalog.ts`) (Completed ✅).
+- **Step 3:** Magnitude-scaled AR projection engine (Current 🔄).
 - **Step 4:** Interactive AR sky canvas & tap-to-inspect.
 - **Step 5:** Live viewfinder integration & Phase 4 verification.
 
-**Status:** Phase 4 Step 1 Complete ✅. Moving to Step 2 (Expanded Constellation Stick-Figure & Metadata Catalog).
+**Status:** Phase 4 Step 2 Complete ✅. Moving to Step 3 (Magnitude-Scaled AR Projection Engine).
