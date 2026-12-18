@@ -238,6 +238,7 @@ User Device                Mobile App              FastAPI Backend         Astro
 | **Plate Solving** | `app/src/engines/plateSolving/plateSolver.ts` | Unified `solvePlate` orchestrator chaining Steps 1–5 into a single Lost-in-Space API. |
 | **AR Engine** | `app/src/engines/ar/types.ts` | TypeScript data contracts for `SensorAttitudeInput`, `ArTrackerState`, and `ArTrackerOptions`. |
 | **AR Engine** | `app/src/engines/ar/arAttitudeTracker.ts` | GMST/LST sidereal transforms, ENU-to-ICRS quaternion conversion, WCS bias calibration, and SLERP smoothing. |
+| **AR Engine** | `app/src/engines/ar/constellationCatalog.ts` | 24 multi-hemisphere IAU constellations (101 validated Hipparcos edges) with viewing season & astrophysical metadata. |
 | **Frontend** | `app/src/services/api.ts` | Typed HTTP client for `/health`, `/sky/visible`, and `/stars/{hip_id}`. |
 | **Backend** | `backend/app/main.py` | FastAPI application factory, CORS middleware, router registration, `/health`. |
 | **Backend** | `backend/app/api/sky.py` | Endpoint controller for `GET /sky/visible` with coordinate validation. |
