@@ -17,101 +17,18 @@ import type {
 } from "./types";
 import { CATALOG_STARS, getCatalogStarByHip } from "./catalogAsterisms.ts";
 import { celestialToPixel, raDecToUnitVector, unitVectorToPixel } from "./attitudeSolver.ts";
+import { CONSTELLATION_CATALOG } from "../ar/constellationCatalog.ts";
 
 /**
- * Constellation stick-figure definitions using Hipparcos star ID pairs.
+ * Constellation stick-figure definitions backed by the expanded Phase 4 catalog.
  */
 export const CONSTELLATION_STICK_FIGURES: Array<{
   name: string;
   edges: Array<[number, number]>;
-}> = [
-  {
-    name: "Orion",
-    edges: [
-      [27989, 26727], // Betelgeuse - Bellatrix
-      [27989, 26311], // Betelgeuse - Alnitak
-      [26727, 25930], // Bellatrix - Mintaka
-      [25930, 25336], // Mintaka - Alnilam
-      [25336, 26311], // Alnilam - Alnitak
-      [25930, 24436], // Mintaka - Rigel
-      [26311, 27366], // Alnitak - Saiph
-      [24436, 27366], // Rigel - Saiph
-    ],
-  },
-  {
-    name: "Ursa Major",
-    edges: [
-      [54061, 53910], // Dubhe - Merak
-      [53910, 58001], // Merak - Phecda
-      [58001, 59774], // Phecda - Megrez
-      [59774, 54061], // Megrez - Dubhe (bowl)
-      [59774, 62956], // Megrez - Alioth
-      [62956, 65378], // Alioth - Mizar
-      [65378, 67301], // Mizar - Alkaid (handle)
-    ],
-  },
-  {
-    name: "Cassiopeia",
-    edges: [
-      [746, 3179],   // Caph - Schedar
-      [3179, 4427],  // Schedar - Gamma Cas
-      [4427, 6686],  // Gamma Cas - Ruchbah
-      [6686, 8886],  // Ruchbah - Segin
-    ],
-  },
-  {
-    name: "Summer Triangle",
-    edges: [
-      [91262, 100453], // Vega - Deneb
-      [100453, 97649], // Deneb - Altair
-      [97649, 91262],  // Altair - Vega
-    ],
-  },
-  {
-    name: "Cygnus",
-    edges: [
-      [100453, 102098],
-      [95947, 102488],
-      [97165, 104732],
-    ],
-  },
-  {
-    name: "Leo",
-    edges: [
-      [49669, 50583], // Regulus - Algieba
-      [50583, 50335], // Algieba - Zosma
-      [50335, 54872], // Zosma - Chertan
-      [54872, 57632], // Chertan - Denebola
-      [50335, 57632], // Zosma - Denebola
-      [49669, 54872], // Regulus - Chertan
-    ],
-  },
-  {
-    name: "Scorpius",
-    edges: [
-      [80112, 78820], // Graffias - Dschubba
-      [78820, 80763], // Dschubba - Antares
-      [80763, 82514], // Antares - Wei
-      [82514, 84143], // Wei - Sargas
-      [84143, 86228], // Sargas - Shaula
-    ],
-  },
-  {
-    name: "Crux",
-    edges: [
-      [60718, 61084], // Acrux - Gacrux (vertical)
-      [62434, 59747], // Mimosa - Imai (crossbar)
-    ],
-  },
-  {
-    name: "Gemini",
-    edges: [
-      [37279, 37826], // Castor - Pollux
-      [37279, 31681], // Castor - Alhena
-      [37826, 35550], // Pollux - Wasat
-    ],
-  },
-];
+}> = CONSTELLATION_CATALOG.map((c) => ({
+  name: c.name,
+  edges: c.edges,
+}));
 
 // Cohen-Sutherland outcode constants
 const INSIDE = 0;
