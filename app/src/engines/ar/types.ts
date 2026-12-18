@@ -32,3 +32,21 @@ export interface ArTrackerOptions {
 }
 
 export type ArWcsFrame = WcsCalibration;
+
+/**
+ * Step 2: Expanded Constellation Catalog Contracts
+ */
+
+export type ConstellationHemisphere = "Northern" | "Southern" | "Equatorial";
+export type ViewingSeason = "Spring" | "Summer" | "Autumn" | "Winter" | "Circumpolar";
+
+export interface ConstellationRecord {
+  id: string;
+  name: string;
+  englishName: string;
+  hemisphere: ConstellationHemisphere;
+  season: ViewingSeason;
+  brightestStar: string;
+  edges: Array<[number, number]>;
+  description: string;
+}
