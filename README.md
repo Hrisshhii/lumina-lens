@@ -8,7 +8,7 @@ Lumina Lens is an open-source, AI-powered astronomy application that identifies 
 
 ## 🚀 Project Status: Phase 4 (Augmented Reality & Constellations) — In Progress 🔄
 
-Phase 1 (Foundation & Sky Prediction), Phase 2 (Computer Vision & Star Detection), and Phase 3 (Plate Solving & Geometric Pattern Recognition) are **100% complete and verified**. Phase 4 (Augmented Reality & Constellations) is actively in progress (Step 1 complete):
+Phase 1 (Foundation & Sky Prediction), Phase 2 (Computer Vision & Star Detection), and Phase 3 (Plate Solving & Geometric Pattern Recognition) are **100% complete and verified**. Phase 4 (Augmented Reality & Constellations) is actively in progress (Steps 1–2 complete):
 
 ### Phase 1: Foundation & Sky Prediction (Completed ✅)
 - [x] Steps 1–11: Astronomy Engine, Hipparcos Catalog, Sensor Engine, Celestial Dome Radar, Star Detail Modal, and Multi-Observer Verification.
@@ -31,7 +31,7 @@ Phase 1 (Foundation & Sky Prediction), Phase 2 (Computer Vision & Star Detection
 
 ### Phase 4: Augmented Reality & Constellations (In Progress 🔄)
 - [x] **Step 1:** Sensor-Fused AR Attitude Tracking (`arAttitudeTracker.ts`).
-- [ ] **Step 2:** Expanded Constellation Stick-Figure & Metadata Catalog.
+- [x] **Step 2:** Expanded Constellation Stick-Figure & Metadata Catalog (`constellationCatalog.ts`).
 - [ ] **Step 3:** Magnitude-Scaled AR Projection Engine.
 - [ ] **Step 4:** Interactive AR Sky Canvas & Tap-to-Inspect.
 - [ ] **Step 5:** Live Viewfinder Integration & Phase 4 Verification.
@@ -142,7 +142,7 @@ lumina-lens/
     │   ├── Phase-1/          # Step-by-step Phase 1 implementation logs (Steps 1–11)
     │   ├── Phase-2/          # Step-by-step Phase 2 implementation logs (Steps 1–6 complete)
     │   ├── Phase-3/          # Step-by-step Phase 3 implementation logs (Steps 1–6 complete)
-    │   └── Phase-4/          # Step-by-step Phase 4 implementation logs (Step 1 complete)
+    │   └── Phase-4/          # Step-by-step Phase 4 implementation logs (Steps 1–2 complete)
     ├── Backend-Architecture-analysis.md
     ├── Frontend-Architecture-analysis.md
     └── Frontend-Bankend-comms-analysis.md
