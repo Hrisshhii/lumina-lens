@@ -51,12 +51,9 @@ For unit quaternions $\mathbf{q}_1, \mathbf{q}_2$:
 
 ```typescript
 export interface ArTrackerState {
-  calibrated: boolean;
-  /** Bias quaternion mapping raw sensor attitude -> true optical attitude */
-  biasQuaternion: AttitudeQuaternion;
-  /** Current smoothed camera attitude quaternion */
-  currentQuaternion: AttitudeQuaternion;
-  /** Calibrated focal length in pixels (from WCS lock or default FOV) */
+  calibrated: boolean; /** Bias quaternion mapping raw sensor attitude -> true optical attitude */
+  biasQuaternion: AttitudeQuaternion; /** Current smoothed camera attitude quaternion */
+  currentQuaternion: AttitudeQuaternion; /** Calibrated focal length in pixels (from WCS lock or default FOV) */
   focalLengthPx: number;
   lastLockTimestampMs: number | null;
 }
