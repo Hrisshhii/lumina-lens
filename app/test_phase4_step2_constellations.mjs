@@ -1,12 +1,11 @@
 /**
  * Lumina Lens — Phase 4 Step 2 Verification Test
- *
  * Tests Expanded Multi-Hemisphere Constellation Catalog:
  * 1. Verifies >= 20 constellations across Northern, Southern, and Equatorial skies.
  * 2. Verifies 100% referential integrity of all stick-figure HIP edges against CATALOG_STAR_MAP.
  * 3. Verifies O(1) ID and name lookup helpers.
- * 4. Verifies Southern & Winter constellations (Crux, Centaurus, Canis Major, Scorpius)
- *    project cleanly through celestialProjection.ts.
+ * 4. Verifies Southern & Winter constellations (Crux, Centaurus, Canis Major, Scorpius) 
+ * project cleanly through celestialProjection.ts.
  */
 
 import assert from "node:assert";
