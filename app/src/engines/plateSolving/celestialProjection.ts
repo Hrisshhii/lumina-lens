@@ -6,15 +6,7 @@
  * with Cohen-Sutherland viewport clipping.
  */
 
-import type {
-  CelestialProjectionOptions,
-  CelestialProjectionResult,
-  ProjectedCatalogStar,
-  ProjectedConstellation,
-  ProjectedGridLine,
-  ProjectedLineSegment,
-  WcsCalibration,
-} from "./types";
+import type {CelestialProjectionOptions,CelestialProjectionResult,ProjectedCatalogStar,ProjectedConstellation,ProjectedGridLine,ProjectedLineSegment,WcsCalibration,} from "./types";
 import { CATALOG_STARS, getCatalogStarByHip } from "./catalogAsterisms.ts";
 import { celestialToPixel, raDecToUnitVector, unitVectorToPixel } from "./attitudeSolver.ts";
 import { CONSTELLATION_CATALOG } from "../ar/constellationCatalog.ts";
