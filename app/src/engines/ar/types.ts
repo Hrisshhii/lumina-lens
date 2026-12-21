@@ -2,7 +2,13 @@
  * Lumina Lens — Augmented Reality Engine Types & Contracts (Phase 4)
  */
 
-import type { AttitudeQuaternion, WcsCalibration } from "../plateSolving/types";
+import type {
+  AttitudeQuaternion,
+  ProjectedConstellation,
+  ProjectedGridLine,
+  ProjectedLineSegment,
+  WcsCalibration,
+} from "../plateSolving/types";
 
 export interface SensorAttitudeInput {
   azimuthDeg: number;
@@ -49,4 +55,49 @@ export interface ConstellationRecord {
   brightestStar: string;
   edges: Array<[number, number]>;
   description: string;
+}
+
+/**
+ * Step 3: Magnitude-Scaled AR Projection Engine Contracts
+ */
+
+export interface ArStarMarker {
+  hip: number;
+  name?: string;
+  mag: number;
+  raDeg: number;
+  decDeg: number;
+  x: number;
+  y: number;
+  radiusPx: number;
+  isBrightNavStar: boolean;
+}
+
+export interface ArHorizonBeacon {
+  label: string;
+  azimuthDeg: number;
+  x: number;
+  y: number;
+}
+
+export interface ArProjectionOptions {
+  latitudeDeg: number;
+  longitudeDeg: number;
+  timestampMs?: number;
+  viewWidth: number;
+  viewHeight: number;
+  includeGrid?: boolean;
+  includeConstellations?: boolean;
+  includeHorizon?: boolean;
+  maxStarMagnitude?: number;
+}
+
+export interface ArSceneFrame {
+  stars: ArStarMarker[];
+  constellations: ProjectedConstellation[];
+  horizonSegments: ProjectedLineSegment[];
+  horizonBeacons: ArHorizonBeacon[];
+  zenithPosition: { x: number; y: number } | null;
+  gridLines: ProjectedGridLine[];
+  executionTimeMs: number;
 }
