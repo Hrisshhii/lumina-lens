@@ -7,7 +7,8 @@ Build a real-time 3D camera attitude tracker (`arAttitudeTracker.ts`) that bridg
 
 ## 1. Context & Problem Statement
 
-In **Phase 3**, `solvePlate()` produces a highly accurate `WcsCalibration` ($\Delta\text{RA}, \Delta\text{Dec} < 0.001^\circ$) for a **single captured frame**. However:
+In **Phase 3**, `solvePlate()` produces a highly accurate `WcsCalibration` ($\Delta\text{RA}, \Delta\text{Dec} < 0.001^\circ$) for a **single captured frame**. 
+However:
 - Smartphones cannot run full-frame vision + plate solving at 60 Hz without draining battery.
 - Meanwhile, hardware magnetometers and accelerometers update continuously at 30–60 Hz, **but** magnetometers suffer from $5^\circ$–$15^\circ$ local magnetic interference.
 
