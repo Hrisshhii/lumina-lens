@@ -215,6 +215,7 @@ User Device                Mobile App              FastAPI Backend         Astro
 | **Frontend** | `app/src/components/CameraViewfinder.tsx` | Full-bleed night-sky camera viewfinder with astronomical reticle, sensor HUD, Red Night Vision mode, synthetic benchmark injection, and Phase 2 preprocessing/segmentation/centroiding controls. |
 | **Frontend** | `app/src/components/StarOverlay.tsx` | Interactive candidate star reticle overlay projecting sub-pixel centroids onto screen space with touch inspection, dynamic flux radius, and Red Night Vision styling. |
 | **Frontend** | `app/src/components/PlateSolveOverlay.tsx` | Live AR plate-solving overlay rendering clipped equatorial RA/Dec grid lines, constellation stick-figures, and identified Hipparcos star badges. |
+| **Frontend** | `app/src/components/ARSkyCanvas.tsx` | Interactive 60 FPS AR sky canvas rendering magnitude-scaled star pins, glowing halos, horizon compass beacons, zenith, and tap-to-inspect star/constellation modals. |
 | **Frontend** | `app/src/components/SkyDomeView.tsx` | 2D celestial radar / dome view with polar Alt/Az projection, magnitude dot scaling, filter chips, and device aim reticle. |
 | **Frontend** | `app/src/components/StarDetailModal.tsx` | Slide-up modal displaying detailed astrophysical profile and descriptions. |
 | **Frontend** | `app/src/engines/sensor/location.ts` | Requests location permissions and retrieves device latitude, longitude, and altitude. |
