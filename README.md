@@ -8,7 +8,7 @@ Lumina Lens is an open-source, AI-powered astronomy application that identifies 
 
 ## 🚀 Project Status: Phase 4 (Augmented Reality & Constellations) — In Progress 🔄
 
-Phase 1 (Foundation & Sky Prediction), Phase 2 (Computer Vision & Star Detection), and Phase 3 (Plate Solving & Geometric Pattern Recognition) are **100% complete and verified**. Phase 4 (Augmented Reality & Constellations) is actively in progress (Steps 1–3 complete):
+Phase 1 (Foundation & Sky Prediction), Phase 2 (Computer Vision & Star Detection), and Phase 3 (Plate Solving & Geometric Pattern Recognition) are **100% complete and verified**. Phase 4 (Augmented Reality & Constellations) is actively in progress (Steps 1–4 complete):
 
 ### Phase 1: Foundation & Sky Prediction (Completed ✅)
 - [x] Steps 1–11: Astronomy Engine, Hipparcos Catalog, Sensor Engine, Celestial Dome Radar, Star Detail Modal, and Multi-Observer Verification.
@@ -33,7 +33,7 @@ Phase 1 (Foundation & Sky Prediction), Phase 2 (Computer Vision & Star Detection
 - [x] **Step 1:** Sensor-Fused AR Attitude Tracking (`arAttitudeTracker.ts`).
 - [x] **Step 2:** Expanded Constellation Stick-Figure & Metadata Catalog (`constellationCatalog.ts`).
 - [x] **Step 3:** Magnitude-Scaled AR Projection Engine (`arProjectionEngine.ts`).
-- [ ] **Step 4:** Interactive AR Sky Canvas & Tap-to-Inspect.
+- [x] **Step 4:** Interactive AR Sky Canvas & Tap-to-Inspect (`ARSkyCanvas.tsx`).
 - [ ] **Step 5:** Live Viewfinder Integration & Phase 4 Verification.
 
 ---
@@ -115,7 +115,7 @@ For full architectural specifications, see [docs/architecture.md](docs/architect
 lumina-lens/
 ├── app/                      # React Native / Expo mobile application
 │   ├── src/
-│   │   ├── components/       # UI components (CameraViewfinder, StarOverlay, PlateSolveOverlay, SkyDomeView, StarDetailModal)
+│   │   ├── components/       # UI components (CameraViewfinder, ARSkyCanvas, StarOverlay, PlateSolveOverlay, SkyDomeView, StarDetailModal)
 │   │   ├── engines/
 │   │   │   ├── ar/           # AR Engine (Phase 4: sensor-fused attitude tracker & SLERP)
 │   │   │   ├── plateSolving/ # Plate Solving Engine (Phase 3: invariants, Kd-tree, RANSAC matcher)
@@ -142,7 +142,7 @@ lumina-lens/
     │   ├── Phase-1/          # Step-by-step Phase 1 implementation logs (Steps 1–11)
     │   ├── Phase-2/          # Step-by-step Phase 2 implementation logs (Steps 1–6 complete)
     │   ├── Phase-3/          # Step-by-step Phase 3 implementation logs (Steps 1–6 complete)
-    │   └── Phase-4/          # Step-by-step Phase 4 implementation logs (Steps 1–3 complete)
+    │   └── Phase-4/          # Step-by-step Phase 4 implementation logs (Steps 1–4 complete)
     ├── Backend-Architecture-analysis.md
     ├── Frontend-Architecture-analysis.md
     └── Frontend-Bankend-comms-analysis.md
