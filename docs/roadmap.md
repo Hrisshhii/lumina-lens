@@ -82,8 +82,8 @@ This document outlines the multi-phase journey of **Lumina Lens**, from initial 
 - [x] **Step 1: Sensor-Fused AR Attitude Tracking (Completed ✅):** Fuse hardware sensors (`Alt`, `Az`, GPS, LST) with optical WCS locks via quaternion SLERP (`arAttitudeTracker.ts`).
 - [x] **Step 2: Expanded Constellation Stick-Figure & Metadata Catalog (Completed ✅):** Multi-hemisphere IAU constellation catalog (24 constellations, 101 validated edges) with stick-figures and metadata (`constellationCatalog.ts`).
 - [x] **Step 3: Magnitude-Scaled AR Projection Engine (Completed ✅):** Real-time projection of visible stars, constellation lines, horizon compass markers, zenith, and celestial grids (`arProjectionEngine.ts`).
-- [ ] **Step 4: Interactive AR Sky Canvas & Tap-to-Inspect (Current 🔄):** High-performance AR overlay with magnitude-scaled glowing star pins and tap-to-open `StarDetailModal`.
-- [ ] **Step 5: Live Viewfinder Integration & Phase 4 Verification:** Full `CameraViewfinder.tsx` integration with AR toggles, Red Night Vision, and end-to-end tests.
+- [x] **Step 4: Interactive AR Sky Canvas & Tap-to-Inspect (Completed ✅):** High-performance AR overlay (`ARSkyCanvas.tsx`) with magnitude-scaled glowing star pins and tap-to-open `StarDetailModal`.
+- [ ] **Step 5: Live Viewfinder Integration & Phase 4 Verification (Current 🔄):** Full `CameraViewfinder.tsx` integration with AR toggles, Red Night Vision, and end-to-end tests.
 
 ---
 
