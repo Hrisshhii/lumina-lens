@@ -43,7 +43,8 @@ research/
 │       ├── README.md               # Phase 4 master overview & AR architecture
 │       ├── step-1: sensor-fused ar attitude tracking.md
 │       ├── step-2: expanded constellation catalog.md
-│       └── step-3: magnitude-scaled ar projection.md
+│       ├── step-3: magnitude-scaled ar projection.md
+│       └── step-4: interactive ar sky canvas.md
 ├── Backend-Architecture-analysis.md # Detailed backend subsystem analysis
 ├── Frontend-Architecture-analysis.md # Detailed frontend subsystem analysis
 └── Frontend-Bankend-comms-analysis.md # API contracts & integration analysis
@@ -132,7 +133,7 @@ Read [notes/Phase-4/README.md](notes/Phase-4/README.md) for the complete enginee
 - **Step 1:** Sensor-fused AR attitude tracking — GMST/LST conversion, ENU-to-ICRS quaternion construction, optical WCS bias calibration, and SLERP smoothing (`arAttitudeTracker.ts`) (Completed ✅).
 - **Step 2:** Expanded constellation stick-figure & metadata catalog — 24 multi-hemisphere constellations (101 validated Hipparcos edges) unified with `celestialProjection.ts` (`constellationCatalog.ts`) (Completed ✅).
 - **Step 3:** Magnitude-scaled AR projection engine — magnitude-to-radius scaling, 8-point cardinal horizon beacons, zenith marker, and screen-space constellation/grid clipping (`arProjectionEngine.ts`) (Completed ✅).
-- **Step 4:** Interactive AR sky canvas & tap-to-inspect (Current 🔄).
-- **Step 5:** Live viewfinder integration & Phase 4 verification.
+- **Step 4:** Interactive AR sky canvas & tap-to-inspect — `ARSkyCanvas.tsx` with glowing navigation halos, 36px touch targets, constellation info pills, and Red Night Vision (`ARSkyCanvas.tsx`) (Completed ✅).
+- **Step 5:** Live viewfinder integration & Phase 4 verification (Current 🔄).
 
-**Status:** Phase 4 Step 3 Complete ✅. Moving to Step 4 (Interactive AR Sky Canvas & Tap-to-Inspect).
+**Status:** Phase 4 Step 4 Complete ✅. Moving to Step 5 (Live Viewfinder Integration & Phase 4 Verification).
