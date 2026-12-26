@@ -18,7 +18,7 @@ The primary goal of Phase 4 is:
    Project visible catalog stars (sized by $V$ magnitude), constellation stick-figures, horizon cardinal markers (`N, E, S, W`), and celestial grids into clipped viewport space.
 4. [x] **Step 4: Interactive AR Sky Canvas & Tap-to-Inspect (`ARSkyCanvas.tsx`) (Completed ✅):**  
    Render magnitude-scaled star pins, glowing navigation halos, constellation labels, and touch targets that open `StarDetailModal` directly from the live camera view.
-5. [ ] **Step 5: Live Viewfinder Integration & Phase 4 Verification (`CameraViewfinder.tsx`):**  
+5. [x] **Step 5: Live Viewfinder Integration & Phase 4 Verification (`CameraViewfinder.tsx`) (Completed ✅):**  
    Wire the AR Sky Canvas into `CameraViewfinder.tsx` with AR layer toggles, Astro Red Night Vision support, and end-to-end verification tests.
 
 ---
