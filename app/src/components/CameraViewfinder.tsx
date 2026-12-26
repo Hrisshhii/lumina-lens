@@ -1,12 +1,14 @@
-import React, { useState, useRef } from "react";
+import React, { useMemo, useRef, useState } from "react";
 import { ActivityIndicator, Image, LayoutChangeEvent, Platform, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { CameraView, CameraType, useCameraPermissions } from "expo-camera";
 import { DeviceOrientation } from "../engines/sensor";
 import { Star } from "../services/api";
 import {CapturedFrame,FrameResolutionPreset,PreprocessingResult,SegmentationResult,StarCentroid,CentroidExtractionResult,acquireCameraFrame,createSyntheticFrame,preprocessFrame,segmentLuminanceFrame,extractStarCentroids,generateSyntheticRgba,BENCHMARK_ASTERISMS,} from "../engines/vision";
 import { solvePlate, type PlateSolveResult } from "../engines/plateSolving";
+import { ArAttitudeTracker, buildArSceneFrame, type ConstellationRecord } from "../engines/ar";
 import StarOverlay from "./StarOverlay";
 import PlateSolveOverlay from "./PlateSolveOverlay";
+import ARSkyCanvas from "./ARSkyCanvas";
 
 interface CameraViewfinderProps {
   orientation: DeviceOrientation;
@@ -61,6 +63,15 @@ export default function CameraViewfinder({
   const [solvingPlate, setSolvingPlate] = useState(false);
   const [plateSolveResult, setPlateSolveResult] = useState<PlateSolveResult | null>(null);
   const [showPlateOverlay, setShowPlateOverlay] = useState(true);
+
+  // Phase 4 Step 5: Live Augmented Reality state
+  const arTrackerRef = useRef(new ArAttitudeTracker({ slerpAlpha: 0.35, defaultFovXDeg: 48 }));
+  const [showLiveAr, setShowLiveAr] = useState(true);
+  const [showArConstellations, setShowArConstellations] = useState(true);
+  const [showArHorizon, setShowArHorizon] = useState(true);
+  const [showArGrid, setShowArGrid] = useState(false);
+  const [arCalibrated, setArCalibrated] = useState(false);
+  const [selectedConstellation, setSelectedConstellation] = useState<ConstellationRecord | null>(null);
 
   const toggleFacing = () => {
     setFacing((current) => (current === "back" ? "front" : "back"));
@@ -215,6 +226,16 @@ export default function CameraViewfinder({
           latestFrame.height
         );
         setPlateSolveResult(result);
+        if (result.solved && result.wcs) {
+          arTrackerRef.current.lockWcsCalibration(result.wcs, {
+            azimuthDeg: orientation.azimuth,
+            altitudeDeg: orientation.altitude,
+            latitudeDeg: observer.latitude,
+            longitudeDeg: observer.longitude,
+            timestampMs: latestFrame.timestamp,
+          });
+          setArCalibrated(true);
+        }
       } catch (err) {
         console.warn("[CameraViewfinder] Plate solving error:", err);
       } finally {
@@ -222,6 +243,47 @@ export default function CameraViewfinder({
       }
     }, 10);
   };
+
+  // Phase 4: Compute live sensor-fused AR scene frame
+  const arScene = useMemo(() => {
+    if (!showLiveAr || viewLayout.width <= 0 || viewLayout.height <= 0) {
+      return null;
+    }
+    const az = orientation.available ? orientation.azimuth : 180;
+    const alt = orientation.available ? orientation.altitude : 35;
+    const wcs = arTrackerRef.current.updateFromSensor(
+      {
+        azimuthDeg: az,
+        altitudeDeg: alt,
+        latitudeDeg: observer.latitude,
+        longitudeDeg: observer.longitude,
+      },
+      Math.max(800, Math.round(viewLayout.width)),
+      Math.max(600, Math.round(viewLayout.height))
+    );
+    return buildArSceneFrame(wcs, {
+      latitudeDeg: observer.latitude,
+      longitudeDeg: observer.longitude,
+      viewWidth: viewLayout.width,
+      viewHeight: viewLayout.height,
+      includeConstellations: showArConstellations,
+      includeHorizon: showArHorizon,
+      includeGrid: showArGrid,
+    });
+  }, [
+    showLiveAr,
+    viewLayout.width,
+    viewLayout.height,
+    orientation.available,
+    orientation.azimuth,
+    orientation.altitude,
+    observer.latitude,
+    observer.longitude,
+    showArConstellations,
+    showArHorizon,
+    showArGrid,
+    arCalibrated,
+  ]);
 
 
 
@@ -295,6 +357,19 @@ export default function CameraViewfinder({
           />
         </CameraView>
       </View>
+
+      {/* Phase 4: Live Interactive AR Sky Canvas */}
+      {showLiveAr && arScene && !(showPlateOverlay && plateSolveResult?.solved) && (
+        <ARSkyCanvas
+          scene={arScene}
+          nightMode={nightMode}
+          showGrid={showArGrid}
+          showConstellations={showArConstellations}
+          showHorizon={showArHorizon}
+          onSelectStar={onSelectStar}
+          onSelectConstellation={(record) => setSelectedConstellation(record)}
+        />
+      )}
 
       {/* Phase 3 Step 6: Plate Solving Celestial & Constellation Overlay */}
       {showPlateOverlay && plateSolveResult?.solved && latestFrame && viewLayout.width > 0 && (
@@ -625,6 +700,24 @@ export default function CameraViewfinder({
         </View>
       )}
 
+      {/* Phase 4: Constellation Info Banner (on AR pill tap) */}
+      {selectedConstellation && (
+        <View style={[styles.constInfoBanner, nightMode && styles.nightModeBadge]}>
+          <View style={styles.constInfoHeader}>
+            <Text style={[styles.constInfoTitle, nightMode && styles.redText]}>
+              ✨ {selectedConstellation.name} — {selectedConstellation.englishName}
+            </Text>
+            <TouchableOpacity onPress={() => setSelectedConstellation(null)}>
+              <Text style={styles.starInspectorClose}>✕</Text>
+            </TouchableOpacity>
+          </View>
+          <Text style={styles.constInfoMeta}>
+            {selectedConstellation.hemisphere} • {selectedConstellation.season} • Brightest: {selectedConstellation.brightestStar}
+          </Text>
+          <Text style={styles.constInfoDesc}>{selectedConstellation.description}</Text>
+        </View>
+      )}
+
       {/* Bottom Floating Control Bar */}
       <View style={styles.bottomBarContainer}>
         {/* Shutter Action Row */}
@@ -674,6 +767,22 @@ export default function CameraViewfinder({
 
         {/* Secondary Toggles Row */}
         <View style={styles.controlsRow}>
+          {/* Toggle Live AR Sky Canvas (Phase 4) */}
+          <TouchableOpacity
+            style={[
+              styles.controlButton,
+              showLiveAr && styles.controlButtonActive,
+              nightMode && styles.nightModeButton,
+            ]}
+            onPress={() => setShowLiveAr((prev) => !prev)}
+            activeOpacity={0.7}
+          >
+            <Text style={styles.controlIcon}>✨</Text>
+            <Text style={[styles.controlLabel, nightMode && styles.redText]}>
+              {arCalibrated ? "AR Locked" : "Live AR"}
+            </Text>
+          </TouchableOpacity>
+
           {/* Toggle Reticle Grid */}
           <TouchableOpacity
             style={[
@@ -705,6 +814,30 @@ export default function CameraViewfinder({
             </Text>
           </TouchableOpacity>
         </View>
+
+        {/* Phase 4 AR Layer Chips */}
+        {showLiveAr && (
+          <View style={styles.arChipsRow}>
+            <TouchableOpacity
+              style={[styles.arChip, showArConstellations && styles.arChipActive]}
+              onPress={() => setShowArConstellations((prev) => !prev)}
+            >
+              <Text style={styles.arChipText}>Constellations</Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={[styles.arChip, showArHorizon && styles.arChipActive]}
+              onPress={() => setShowArHorizon((prev) => !prev)}
+            >
+              <Text style={styles.arChipText}>Horizon</Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={[styles.arChip, showArGrid && styles.arChipActive]}
+              onPress={() => setShowArGrid((prev) => !prev)}
+            >
+              <Text style={styles.arChipText}>RA/Dec Grid</Text>
+            </TouchableOpacity>
+          </View>
+        )}
       </View>
     </View>
   );
@@ -1223,6 +1356,62 @@ const styles = StyleSheet.create({
     color: "#e9d5ff",
     marginTop: 2,
     fontWeight: "500",
+  },
+  constInfoBanner: {
+    position: "absolute",
+    bottom: 165,
+    left: 16,
+    right: 16,
+    backgroundColor: "rgba(15, 23, 42, 0.94)",
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: "#8b5cf6",
+    padding: 10,
+    zIndex: 45,
+  },
+  constInfoHeader: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    marginBottom: 2,
+  },
+  constInfoTitle: {
+    fontSize: 12,
+    fontWeight: "700",
+    color: "#ddd6fe",
+  },
+  constInfoMeta: {
+    fontSize: 10,
+    color: "#a78bfa",
+    fontWeight: "600",
+    marginBottom: 3,
+  },
+  constInfoDesc: {
+    fontSize: 11,
+    color: "#cbd5e1",
+    lineHeight: 15,
+  },
+  arChipsRow: {
+    flexDirection: "row",
+    gap: 8,
+    justifyContent: "center",
+  },
+  arChip: {
+    backgroundColor: "rgba(15, 23, 42, 0.78)",
+    borderWidth: 1,
+    borderColor: "#334155",
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+    borderRadius: 999,
+  },
+  arChipActive: {
+    backgroundColor: "rgba(124, 58, 237, 0.35)",
+    borderColor: "#8b5cf6",
+  },
+  arChipText: {
+    fontSize: 10,
+    fontWeight: "600",
+    color: "#e2e8f0",
   },
   // Bottom Controls
   bottomBarContainer: {
