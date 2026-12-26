@@ -12,8 +12,8 @@ This document outlines the multi-phase journey of **Lumina Lens**, from initial 
 | **Phase 1** | Foundation & Sky Prediction | ✅ **Completed** | Working mobile app, live GPS, orientation HUD, Skyfield ephemeris, star profiles |
 | **Phase 2** | Computer Vision & Star Detection | ✅ **Completed** | Camera frame capture, noise filtering, blob detection, centroid extraction, debug overlay |
 | **Phase 3** | Plate Solving & Pattern Matching | ✅ **Completed** | Triangle asterism matching, 2D Kd-tree index, RANSAC, Davenport WCS, constellation overlay |
-| **Phase 4** | Augmented Reality & Constellations | 🔄 **Current Phase** | Real-time AR overlay, IAU 88 constellation lines, interactive celestial dome |
-| **Phase 5** | Deep Sky Objects & AI Assistant | ⏳ **Planned** | Messier/NGC catalogs, LLM-powered astronomical conversational companion |
+| **Phase 4** | Augmented Reality & Constellations | ✅ **Completed** | Live AR sky canvas, 24 constellations, SLERP sensor fusion, tap-to-inspect stars |
+| **Phase 5** | Deep Sky Objects & AI Assistant | 🔄 **Current Phase** | Messier/NGC catalogs, LLM-powered astronomical conversational companion |
 | **Phase 6** | Offline Mode & Astrophotography | ⏳ **Planned** | Fully on-device catalog database, long-exposure image stacking |
 
 ---
@@ -75,7 +75,7 @@ This document outlines the multi-phase journey of **Lumina Lens**, from initial 
 
 ---
 
-## Phase 4: Augmented Reality & Constellations (Current 🔄)
+## Phase 4: Augmented Reality & Constellations (Completed ✅)
 
 **Objective:** Project real-time celestial graphics, constellation lines, and tappable object pins directly onto the live camera viewfinder.
 
@@ -83,11 +83,11 @@ This document outlines the multi-phase journey of **Lumina Lens**, from initial 
 - [x] **Step 2: Expanded Constellation Stick-Figure & Metadata Catalog (Completed ✅):** Multi-hemisphere IAU constellation catalog (24 constellations, 101 validated edges) with stick-figures and metadata (`constellationCatalog.ts`).
 - [x] **Step 3: Magnitude-Scaled AR Projection Engine (Completed ✅):** Real-time projection of visible stars, constellation lines, horizon compass markers, zenith, and celestial grids (`arProjectionEngine.ts`).
 - [x] **Step 4: Interactive AR Sky Canvas & Tap-to-Inspect (Completed ✅):** High-performance AR overlay (`ARSkyCanvas.tsx`) with magnitude-scaled glowing star pins and tap-to-open `StarDetailModal`.
-- [ ] **Step 5: Live Viewfinder Integration & Phase 4 Verification (Current 🔄):** Full `CameraViewfinder.tsx` integration with AR toggles, Red Night Vision, and end-to-end tests.
+- [x] **Step 5: Live Viewfinder Integration & Phase 4 Verification (Completed ✅):** Full `CameraViewfinder.tsx` integration with AR toggles, Red Night Vision, and end-to-end tests (`test_phase4_step5_e2e.mjs`).
 
 ---
 
-## Phase 5: Deep Sky Objects & AI Assistant (Planned ⏳)
+## Phase 5: Deep Sky Objects & AI Assistant (Current 🔄)
 
 **Objective:** Expand database to deep-space objects and introduce an intelligent conversational astronomy companion.
 
