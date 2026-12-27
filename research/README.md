@@ -39,13 +39,16 @@ research/
 │       ├── step-4: camera attitude & wcs calibration.md
 │       ├── step-5: dynamic celestial grid & constellation projection.md
 │       └── step-6: plate solving debug visualizer.md
-│   └── Phase-4/                    # Augmented Reality & Constellations logs
-│       ├── README.md               # Phase 4 master overview & AR architecture
-│       ├── step-1: sensor-fused ar attitude tracking.md
-│       ├── step-2: expanded constellation catalog.md
-│       ├── step-3: magnitude-scaled ar projection.md
-│       ├── step-4: interactive ar sky canvas.md
-│       └── step-5: live viewfinder ar integration.md
+│   ├── Phase-4/                    # Augmented Reality & Constellations logs
+│   │   ├── README.md               # Phase 4 master overview & AR architecture
+│   │   ├── step-1: sensor-fused ar attitude tracking.md
+│   │   ├── step-2: expanded constellation catalog.md
+│   │   ├── step-3: magnitude-scaled ar projection.md
+│   │   ├── step-4: interactive ar sky canvas.md
+│   │   └── step-5: live viewfinder ar integration.md
+│   └── Phase-5/                    # Deep Sky Objects & AI Assistant logs
+│       ├── README.md               # Phase 5 master overview & AI/DSO plan
+│       └── step-1: deep-sky object catalog.md
 ├── Backend-Architecture-analysis.md # Detailed backend subsystem analysis
 ├── Frontend-Architecture-analysis.md # Detailed frontend subsystem analysis
 └── Frontend-Bankend-comms-analysis.md # API contracts & integration analysis
@@ -137,4 +140,17 @@ Read [notes/Phase-4/README.md](notes/Phase-4/README.md) for the complete enginee
 - **Step 4:** Interactive AR sky canvas & tap-to-inspect — `ARSkyCanvas.tsx` with glowing navigation halos, 36px touch targets, constellation info pills, and Red Night Vision (`ARSkyCanvas.tsx`) (Completed ✅).
 - **Step 5:** Live viewfinder integration & Phase 4 verification — `CameraViewfinder.tsx` AR integration, WCS lock, layer toggles, and end-to-end verification (`test_phase4_step5_e2e.mjs`) (Completed ✅).
 
-**Status:** Phase 4 Complete ✅. Transitioning to **Phase 5: Deep Sky Objects & AI Assistant**.
+**Status:** Phase 4 Complete ✅.
+
+---
+
+## 🌌 Phase 5 Implementation Logs (Current 🔄)
+
+Read [notes/Phase-5/README.md](notes/Phase-5/README.md) for the complete engineering logs:
+- **Step 1:** Deep-Sky Object (Messier & NGC) Catalog Engine (`dso_service.py`, `dsoCatalog.ts`) (In Progress 🔄).
+- **Step 2:** AR Deep-Sky Object Projection & Markers.
+- **Step 3:** Context-Aware AI Astronomy Assistant Backend.
+- **Step 4:** Conversational AI Assistant UI.
+- **Step 5:** Full-Stack Integration & Phase 5 Verification.
+
+**Status:** Phase 5 Step 1 Active 🔄.
