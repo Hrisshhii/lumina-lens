@@ -101,3 +101,30 @@ export interface ArSceneFrame {
   gridLines: ProjectedGridLine[];
   executionTimeMs: number;
 }
+
+/**
+ * Phase 5 Step 1: Deep-Sky Object (DSO) Catalog Contracts
+ */
+
+export type DsoObjectType =
+  | "Galaxy"
+  | "Emission Nebula"
+  | "Planetary Nebula"
+  | "Supernova Remnant"
+  | "Globular Cluster"
+  | "Open Cluster";
+
+export interface DsoRecord {
+  id: string;
+  name: string;
+  ngcId?: string;
+  objectType: DsoObjectType;
+  constellation: string;
+  raDeg: number;
+  decDeg: number;
+  mag: number;
+  angularSizeArcmin: number;
+  distanceLy: number;
+  unitVector: [number, number, number];
+  description: string;
+}
