@@ -147,10 +147,10 @@ Read [notes/Phase-4/README.md](notes/Phase-4/README.md) for the complete enginee
 ## 🌌 Phase 5 Implementation Logs (Current 🔄)
 
 Read [notes/Phase-5/README.md](notes/Phase-5/README.md) for the complete engineering logs:
-- **Step 1:** Deep-Sky Object (Messier & NGC) Catalog Engine (`dso_service.py`, `dsoCatalog.ts`) (In Progress 🔄).
-- **Step 2:** AR Deep-Sky Object Projection & Markers.
+- **Step 1:** Deep-Sky Object (Messier & NGC) Catalog Engine — 26 multi-hemisphere galaxies, nebulae, and clusters across backend `/dso/*` and on-device `dsoCatalog.ts` (Completed ✅).
+- **Step 2:** AR Deep-Sky Object Projection & Markers (Current 🔄).
 - **Step 3:** Context-Aware AI Astronomy Assistant Backend.
 - **Step 4:** Conversational AI Assistant UI.
 - **Step 5:** Full-Stack Integration & Phase 5 Verification.
 
-**Status:** Phase 5 Step 1 Active 🔄.
+**Status:** Phase 5 Step 1 Complete ✅. Moving to Step 2 (AR Deep-Sky Object Projection & Markers).
