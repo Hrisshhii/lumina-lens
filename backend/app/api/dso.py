@@ -1,6 +1,5 @@
 from datetime import datetime
 from fastapi import APIRouter, HTTPException, Query  # type: ignore
-
 from app.models.dso import DeepSkyObject, VisibleDsoResponse
 from app.services.dso_service import dso_service
 
