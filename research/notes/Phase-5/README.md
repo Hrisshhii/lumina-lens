@@ -7,7 +7,7 @@ Expand Lumina Lens beyond naked-eye stars by integrating **Deep-Sky Objects (Mes
 
 ## Phase 5 Step Breakdown
 
-1. [ ] **Step 1: Deep-Sky Object (Messier & NGC) Catalog Engine (`dso_service.py`, `dsoCatalog.ts`):**  
+1. [x] **Step 1: Deep-Sky Object (Messier & NGC) Catalog Engine (`dso_service.py`, `dsoCatalog.ts`) (Completed ✅):**  
    Curate a multi-hemisphere catalog of Messier & NGC galaxies, nebulae, globular clusters, and open clusters with topocentric `(Alt, Az)` backend endpoints (`/dso/visible`, `/dso/{dso_id}`) and on-device AR catalog data.
 2. [ ] **Step 2: AR Deep-Sky Object Projection & Markers (`arProjectionEngine.ts`, `ARSkyCanvas.tsx`):**  
    Project visible DSOs onto the live AR sky canvas with distinct astronomical symbols (galaxies, nebulae, clusters) and tap-to-inspect details.
