@@ -2,13 +2,7 @@
  * Lumina Lens — Augmented Reality Engine Types & Contracts (Phase 4)
  */
 
-import type {
-  AttitudeQuaternion,
-  ProjectedConstellation,
-  ProjectedGridLine,
-  ProjectedLineSegment,
-  WcsCalibration,
-} from "../plateSolving/types";
+import type {AttitudeQuaternion,ProjectedConstellation,ProjectedGridLine,ProjectedLineSegment,WcsCalibration,} from "../plateSolving/types";
 
 export interface SensorAttitudeInput {
   azimuthDeg: number;
