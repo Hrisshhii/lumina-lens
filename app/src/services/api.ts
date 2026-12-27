@@ -77,3 +77,48 @@ export async function getStarByHip(hipId: number): Promise<StarProfile> {
   }
   return response.json();
 }
+
+export interface DeepSkyObjectDto {
+  id: string;
+  name: string;
+  ngc_id?: string | null;
+  object_type: string;
+  constellation: string;
+  ra_degrees: number;
+  dec_degrees: number;
+  magnitude: number;
+  angular_size_arcmin: number;
+  distance_ly: number;
+  description: string;
+  altitude?: number;
+  azimuth?: number;
+}
+
+export interface VisibleDsoResponse {
+  latitude: number;
+  longitude: number;
+  count: number;
+  objects: DeepSkyObjectDto[];
+}
+
+export async function getVisibleDsos(
+  latitude: number,
+  longitude: number,
+  limit = 50
+): Promise<VisibleDsoResponse> {
+  const response = await fetch(
+    `${BASE_URL}/dso/visible?latitude=${latitude}&longitude=${longitude}&limit=${limit}`
+  );
+  if (!response.ok) {
+    throw new Error(`Failed to fetch visible DSOs: ${response.statusText}`);
+  }
+  return response.json();
+}
+
+export async function getDsoDetail(dsoId: string): Promise<DeepSkyObjectDto> {
+  const response = await fetch(`${BASE_URL}/dso/${encodeURIComponent(dsoId)}`);
+  if (!response.ok) {
+    throw new Error(`Failed to fetch DSO detail: ${response.statusText}`);
+  }
+  return response.json();
+}
