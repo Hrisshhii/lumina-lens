@@ -1,6 +1,6 @@
 from fastapi import FastAPI # pyright: ignore[reportMissingImports]
 from fastapi.middleware.cors import CORSMiddleware # pyright: ignore[reportMissingImports]
-from app.api import sky, stars
+from app.api import dso, sky, stars
 
 app=FastAPI(
     title="Lumina Lens API",
@@ -31,3 +31,4 @@ async def health():
 
 app.include_router(sky.router)
 app.include_router(stars.router)
+app.include_router(dso.router)
