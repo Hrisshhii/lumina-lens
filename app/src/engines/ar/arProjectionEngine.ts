@@ -19,7 +19,9 @@ import {
 } from "../plateSolving/celestialProjection.ts";
 import { mapFrameToScreen } from "../vision/overlayMath.ts";
 import { computeLstDeg } from "./arAttitudeTracker.ts";
+import { DSO_CATALOG } from "./dsoCatalog.ts";
 import type {
+  ArDsoMarker,
   ArHorizonBeacon,
   ArProjectionOptions,
   ArSceneFrame,
@@ -89,12 +91,14 @@ export function buildArSceneFrame(
     includeGrid = false,
     includeConstellations = true,
     includeHorizon = true,
+    includeDsos = true,
     maxStarMagnitude = 3.5,
   } = options;
 
   if (!wcs.solved || viewWidth <= 0 || viewHeight <= 0) {
     return {
       stars: [],
+      dsos: [],
       constellations: [],
       horizonSegments: [],
       horizonBeacons: [],
@@ -320,8 +324,42 @@ export function buildArSceneFrame(
     }
   }
 
+  // 6. Project Deep-Sky Objects (Messier & NGC)
+  const dsos: ArDsoMarker[] = [];
+  if (includeDsos) {
+    for (const dso of DSO_CATALOG) {
+      const fPt = unitVectorToPixel(dso.unitVector, wcs);
+      if (!fPt) continue;
+      const sPt = mapFrameToScreen(
+        fPt.x,
+        fPt.y,
+        wcs.frameWidth,
+        wcs.frameHeight,
+        viewWidth,
+        viewHeight
+      );
+      if (
+        sPt.x >= 0 &&
+        sPt.x <= viewWidth &&
+        sPt.y >= 0 &&
+        sPt.y <= viewHeight
+      ) {
+        dsos.push({
+          id: dso.id,
+          name: dso.name,
+          objectType: dso.objectType,
+          constellation: dso.constellation,
+          mag: dso.mag,
+          x: Number(sPt.x.toFixed(1)),
+          y: Number(sPt.y.toFixed(1)),
+        });
+      }
+    }
+  }
+
   return {
     stars,
+    dsos,
     constellations,
     horizonSegments,
     horizonBeacons,
