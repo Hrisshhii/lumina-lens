@@ -5,7 +5,7 @@ import { DeviceOrientation } from "../engines/sensor";
 import { Star } from "../services/api";
 import {CapturedFrame,FrameResolutionPreset,PreprocessingResult,SegmentationResult,StarCentroid,CentroidExtractionResult,acquireCameraFrame,createSyntheticFrame,preprocessFrame,segmentLuminanceFrame,extractStarCentroids,generateSyntheticRgba,BENCHMARK_ASTERISMS,} from "../engines/vision";
 import { solvePlate, type PlateSolveResult } from "../engines/plateSolving";
-import { ArAttitudeTracker, buildArSceneFrame, type ConstellationRecord } from "../engines/ar";
+import { ArAttitudeTracker, buildArSceneFrame, getDsoById, type ConstellationRecord, type DsoRecord } from "../engines/ar";
 import StarOverlay from "./StarOverlay";
 import PlateSolveOverlay from "./PlateSolveOverlay";
 import ARSkyCanvas from "./ARSkyCanvas";
@@ -70,8 +70,10 @@ export default function CameraViewfinder({
   const [showArConstellations, setShowArConstellations] = useState(true);
   const [showArHorizon, setShowArHorizon] = useState(true);
   const [showArGrid, setShowArGrid] = useState(false);
+  const [showArDsos, setShowArDsos] = useState(true);
   const [arCalibrated, setArCalibrated] = useState(false);
   const [selectedConstellation, setSelectedConstellation] = useState<ConstellationRecord | null>(null);
+  const [selectedDso, setSelectedDso] = useState<DsoRecord | null>(null);
 
   const toggleFacing = () => {
     setFacing((current) => (current === "back" ? "front" : "back"));
@@ -269,6 +271,7 @@ export default function CameraViewfinder({
       includeConstellations: showArConstellations,
       includeHorizon: showArHorizon,
       includeGrid: showArGrid,
+      includeDsos: showArDsos,
     });
   }, [
     showLiveAr,
@@ -282,6 +285,7 @@ export default function CameraViewfinder({
     showArConstellations,
     showArHorizon,
     showArGrid,
+    showArDsos,
     arCalibrated,
   ]);
 
@@ -366,8 +370,19 @@ export default function CameraViewfinder({
           showGrid={showArGrid}
           showConstellations={showArConstellations}
           showHorizon={showArHorizon}
+          showDsos={showArDsos}
           onSelectStar={onSelectStar}
-          onSelectConstellation={(record) => setSelectedConstellation(record)}
+          onSelectConstellation={(record) => {
+            setSelectedDso(null);
+            setSelectedConstellation(record);
+          }}
+          onSelectDso={(dsoId) => {
+            const dso = getDsoById(dsoId);
+            if (dso) {
+              setSelectedConstellation(null);
+              setSelectedDso(dso);
+            }
+          }}
         />
       )}
 
@@ -718,6 +733,24 @@ export default function CameraViewfinder({
         </View>
       )}
 
+      {/* Phase 5 Step 2: Deep-Sky Object Info Banner (on AR DSO tap) */}
+      {selectedDso && (
+        <View style={[styles.constInfoBanner, { borderColor: "#2dd4bf" }, nightMode && styles.nightModeBadge]}>
+          <View style={styles.constInfoHeader}>
+            <Text style={[styles.constInfoTitle, { color: "#5eead4" }, nightMode && styles.redText]}>
+              🌀 {selectedDso.id} · {selectedDso.name}
+            </Text>
+            <TouchableOpacity onPress={() => setSelectedDso(null)}>
+              <Text style={styles.starInspectorClose}>✕</Text>
+            </TouchableOpacity>
+          </View>
+          <Text style={[styles.constInfoMeta, { color: "#99f6e4" }, nightMode && styles.redTextFaint]}>
+            {selectedDso.objectType} • {selectedDso.constellation} • Mag {selectedDso.mag} • {selectedDso.distanceLy.toLocaleString()} ly
+          </Text>
+          <Text style={styles.constInfoDesc}>{selectedDso.description}</Text>
+        </View>
+      )}
+
       {/* Bottom Floating Control Bar */}
       <View style={styles.bottomBarContainer}>
         {/* Shutter Action Row */}
@@ -835,6 +868,12 @@ export default function CameraViewfinder({
               onPress={() => setShowArGrid((prev) => !prev)}
             >
               <Text style={styles.arChipText}>RA/Dec Grid</Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={[styles.arChip, showArDsos && styles.arChipActive]}
+              onPress={() => setShowArDsos((prev) => !prev)}
+            >
+              <Text style={styles.arChipText}>DSOs</Text>
             </TouchableOpacity>
           </View>
         )}
