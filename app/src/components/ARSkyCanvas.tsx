@@ -9,8 +9,10 @@ export interface ARSkyCanvasProps {
   showGrid?: boolean;
   showConstellations?: boolean;
   showHorizon?: boolean;
+  showDsos?: boolean;
   onSelectStar?: (hipId: number) => void;
   onSelectConstellation?: (constellation: ConstellationRecord) => void;
+  onSelectDso?: (dsoId: string) => void;
 }
 
 interface ArLineProps {
@@ -54,8 +56,10 @@ export default function ARSkyCanvas({
   showGrid = true,
   showConstellations = true,
   showHorizon = true,
+  showDsos = true,
   onSelectStar,
   onSelectConstellation,
+  onSelectDso,
 }: ARSkyCanvasProps) {
   if (!scene) return null;
 
@@ -250,6 +254,71 @@ export default function ARSkyCanvas({
           </React.Fragment>
         );
       })}
+
+      {/* 5. Deep-Sky Objects (Galaxies, Nebulae, Clusters) */}
+      {showDsos &&
+        scene.dsos?.map((dso) => {
+          const isGalaxy = dso.objectType === "Galaxy";
+          const isNebula =
+            dso.objectType === "Emission Nebula" ||
+            dso.objectType === "Planetary Nebula" ||
+            dso.objectType === "Supernova Remnant";
+          const dsoColor = nightMode
+            ? isGalaxy
+              ? "#f87171"
+              : "#ef4444"
+            : isGalaxy
+            ? "#c084fc"
+            : isNebula
+            ? "#2dd4bf"
+            : "#60a5fa";
+
+          return (
+            <React.Fragment key={`ar-dso-${dso.id}`}>
+              <TouchableOpacity
+                activeOpacity={0.75}
+                onPress={() => onSelectDso?.(dso.id)}
+                hitSlop={{ top: 6, bottom: 6, left: 6, right: 6 }}
+                style={[
+                  styles.dsoTouchTarget,
+                  {
+                    left: dso.x - 17,
+                    top: dso.y - 17,
+                  },
+                ]}
+              >
+                <View
+                  style={{
+                    width: isGalaxy ? 18 : 14,
+                    height: isGalaxy ? 11 : 14,
+                    borderRadius: isNebula ? 3 : 9,
+                    borderWidth: 1.5,
+                    borderStyle: isNebula ? "solid" : "dashed",
+                    borderColor: dsoColor,
+                    transform: isGalaxy ? [{ rotate: "-25deg" }] : undefined,
+                    backgroundColor: "rgba(15, 23, 42, 0.25)",
+                  }}
+                />
+              </TouchableOpacity>
+
+              <View
+                pointerEvents="none"
+                style={[
+                  styles.dsoLabelWrap,
+                  {
+                    left: dso.x + 11,
+                    top: dso.y - 8,
+                    borderColor: dsoColor,
+                  },
+                ]}
+              >
+                <Text style={[styles.dsoLabelText, { color: dsoColor }]}>
+                  {dso.id} · {dso.name}
+                </Text>
+              </View>
+            </React.Fragment>
+          );
+        })}
     </View>
   );
 }
@@ -313,6 +382,27 @@ const styles = StyleSheet.create({
   },
   starNameText: {
     fontSize: 9,
+    fontWeight: "700",
+  },
+  dsoTouchTarget: {
+    position: "absolute",
+    width: 34,
+    height: 34,
+    alignItems: "center",
+    justifyContent: "center",
+    zIndex: 19,
+  },
+  dsoLabelWrap: {
+    position: "absolute",
+    backgroundColor: "rgba(15, 23, 42, 0.78)",
+    borderWidth: 1,
+    paddingHorizontal: 4,
+    paddingVertical: 1,
+    borderRadius: 4,
+    zIndex: 19,
+  },
+  dsoLabelText: {
+    fontSize: 8.5,
     fontWeight: "700",
   },
 });
