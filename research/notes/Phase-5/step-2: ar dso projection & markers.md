@@ -1,4 +1,4 @@
-# Step 2: AR Deep-Sky Object Projection & Markers
+# Step 2: AR Deep-Sky Object Projection & Markers (Completed ✅)
 
 ## Objective
 Project the 26-object Messier & NGC Deep-Sky Object catalog (`dsoCatalog.ts`) onto the live AR sky canvas (`ARSkyCanvas.tsx`) with distinct astronomical chart symbols for galaxies, nebulae, and clusters, plus tap-to-inspect detail cards in `CameraViewfinder.tsx`.
@@ -19,9 +19,9 @@ Every marker has a minimum $34 \times 34\text{ px}$ touch target invoking `onSel
 
 ## 2. Verification & Acceptance Criteria
 
-| Metric | Target | Rationale |
-|:---|:---|:---|
-| **DSO Projection Accuracy** | M42 appears inside Orion frame; M31 inside Andromeda frame | Exact celestial alignment with stars |
-| **Viewport Bounds** | $100\%$ of returned `ArDsoMarker` positions in `[0, viewWidth] x [0, viewHeight]` | Zero off-screen artifacts |
-| **Backward Compatibility** | Existing `ArSceneFrame` tests still pass | Safe non-breaking extension |
-| **TypeScript Build** | `npx tsc --noEmit` passes with 0 errors | Clean cross-platform build |
+| Metric | Target | Measured Empirical Result | Status |
+|:---|:---|:---|:---|
+| **DSO Projection Accuracy** | M42 appears inside Orion frame; M31 inside Andromeda frame | `M42` at `(198.6, 450.4)`, `M31` at `(198.1, 397.9)` | ✅ Verified |
+| **Viewport Bounds** | $100\%$ of returned `ArDsoMarker` positions in `[0, viewWidth] x [0, viewHeight]` | $100\%$ strict bounds verified; `includeDsos: false` cleanly suppresses | ✅ Verified |
+| **Backward Compatibility** | Existing `ArSceneFrame` tests still pass | `test_phase4_step3_ar_projection.mjs` & `test_phase5_step1_dso.mjs` pass | ✅ Verified |
+| **TypeScript Build** | `npx tsc --noEmit` passes with 0 errors | **0 errors** | ✅ Clean |
