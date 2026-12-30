@@ -6,27 +6,13 @@
  * zenith marker, and optional equatorial RA/Dec grid directly into screen viewport space.
  */
 
-import type {
-  ProjectedConstellation,
-  ProjectedGridLine,
-  ProjectedLineSegment,
-  WcsCalibration,
-} from "../plateSolving/types";
+import type {ProjectedConstellation,ProjectedGridLine,ProjectedLineSegment,WcsCalibration,} from "../plateSolving/types";
 import { unitVectorToPixel } from "../plateSolving/attitudeSolver.ts";
-import {
-  clipSegmentToViewport,
-  projectCelestialOverlay,
-} from "../plateSolving/celestialProjection.ts";
+import {clipSegmentToViewport,projectCelestialOverlay,} from "../plateSolving/celestialProjection.ts";
 import { mapFrameToScreen } from "../vision/overlayMath.ts";
 import { computeLstDeg } from "./arAttitudeTracker.ts";
 import { DSO_CATALOG } from "./dsoCatalog.ts";
-import type {
-  ArDsoMarker,
-  ArHorizonBeacon,
-  ArProjectionOptions,
-  ArSceneFrame,
-  ArStarMarker,
-} from "./types";
+import type {ArDsoMarker,ArHorizonBeacon,ArProjectionOptions,ArSceneFrame,ArStarMarker,} from "./types";
 
 const DEG_TO_RAD = Math.PI / 180;
 
