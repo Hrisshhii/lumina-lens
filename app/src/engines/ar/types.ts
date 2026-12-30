@@ -83,11 +83,23 @@ export interface ArProjectionOptions {
   includeGrid?: boolean;
   includeConstellations?: boolean;
   includeHorizon?: boolean;
+  includeDsos?: boolean;
   maxStarMagnitude?: number;
+}
+
+export interface ArDsoMarker {
+  id: string;
+  name: string;
+  objectType: DsoObjectType;
+  constellation: string;
+  mag: number;
+  x: number;
+  y: number;
 }
 
 export interface ArSceneFrame {
   stars: ArStarMarker[];
+  dsos: ArDsoMarker[];
   constellations: ProjectedConstellation[];
   horizonSegments: ProjectedLineSegment[];
   horizonBeacons: ArHorizonBeacon[];
