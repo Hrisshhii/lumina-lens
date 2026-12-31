@@ -49,7 +49,8 @@ research/
 │   └── Phase-5/                    # Deep Sky Objects & AI Assistant logs
 │       ├── README.md               # Phase 5 master overview & AI/DSO plan
 │       ├── step-1: deep-sky object catalog.md
-│       └── step-2: ar dso projection & markers.md
+│       ├── step-2: ar dso projection & markers.md
+│       └── step-3: context-aware ai assistant backend.md
 ├── Backend-Architecture-analysis.md # Detailed backend subsystem analysis
 ├── Frontend-Architecture-analysis.md # Detailed frontend subsystem analysis
 └── Frontend-Bankend-comms-analysis.md # API contracts & integration analysis
@@ -150,8 +151,8 @@ Read [notes/Phase-4/README.md](notes/Phase-4/README.md) for the complete enginee
 Read [notes/Phase-5/README.md](notes/Phase-5/README.md) for the complete engineering logs:
 - **Step 1:** Deep-Sky Object (Messier & NGC) Catalog Engine — 26 multi-hemisphere galaxies, nebulae, and clusters across backend `/dso/*` and on-device `dsoCatalog.ts` (Completed ✅).
 - **Step 2:** AR Deep-Sky Object Projection & Markers — tilted galaxy ovals, nebula squares, cluster rings, `DSOs` layer chip, and tap-to-inspect banner (`arProjectionEngine.ts`, `ARSkyCanvas.tsx`, `CameraViewfinder.tsx`) (Completed ✅).
-- **Step 3:** Context-Aware AI Astronomy Assistant Backend (Current 🔄).
-- **Step 4:** Conversational AI Assistant UI.
+- **Step 3:** Context-Aware AI Astronomy Assistant Backend — `/assistant/ask` with live `SkyContext` injection, optional Gemini LLM, and deterministic solar-comparison astrophysics fallback (`assistant_service.py`) (Completed ✅).
+- **Step 4:** Conversational AI Assistant UI (Current 🔄).
 - **Step 5:** Full-Stack Integration & Phase 5 Verification.
 
-**Status:** Phase 5 Step 2 Complete ✅. Moving to Step 3 (Context-Aware AI Astronomy Assistant Backend).
+**Status:** Phase 5 Step 3 Complete ✅. Moving to Step 4 (Conversational AI Assistant UI).
