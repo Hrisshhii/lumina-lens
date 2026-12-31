@@ -11,7 +11,7 @@ Expand Lumina Lens beyond naked-eye stars by integrating **Deep-Sky Objects (Mes
    Curate a multi-hemisphere catalog of Messier & NGC galaxies, nebulae, globular clusters, and open clusters with topocentric `(Alt, Az)` backend endpoints (`/dso/visible`, `/dso/{dso_id}`) and on-device AR catalog data.
 2. [x] **Step 2: AR Deep-Sky Object Projection & Markers (`arProjectionEngine.ts`, `ARSkyCanvas.tsx`) (Completed ✅):**  
    Project visible DSOs onto the live AR sky canvas with distinct astronomical symbols (galaxies, nebulae, clusters) and tap-to-inspect details.
-3. [ ] **Step 3: Context-Aware AI Astronomy Assistant Backend (`assistant_service.py`, `POST /assistant/ask`):**  
+3. [x] **Step 3: Context-Aware AI Astronomy Assistant Backend (`assistant_service.py`, `POST /assistant/ask`) (Completed ✅):**  
    Build an astronomy reasoning service that injects live observed sky context (visible stars, constellations, DSOs, and target object) and supports comparative astronomy ("How does Betelgeuse compare to our Sun?"), with both optional LLM integration and deterministic astrophysical fallback.
 4. [ ] **Step 4: Conversational AI Assistant UI (`AstroAssistantModal.tsx`):**  
    Build a night-sky conversational chat sheet with context-aware quick prompts, Astro Red Night Vision support, and seamless star/DSO linking.
