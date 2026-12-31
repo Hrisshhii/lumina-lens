@@ -246,7 +246,9 @@ User Device                Mobile App              FastAPI Backend         Astro
 | **Backend** | `backend/app/api/sky.py` | Endpoint controller for `GET /sky/visible` with coordinate validation. |
 | **Backend** | `backend/app/api/stars.py` | Endpoint controller for `GET /stars/{hip_id}` with 404 handling. |
 | **Backend** | `backend/app/api/dso.py` | Endpoint controller for `GET /dso/visible` and `GET /dso/{dso_id}`. |
+| **Backend** | `backend/app/api/assistant.py` | Endpoint controller for `POST /assistant/ask` context-aware astronomy Q&A. |
 | **Backend** | `backend/app/services/dso_service.py` | 26-object Messier/NGC DSO catalog with Skyfield topocentric `(Alt, Az)` visibility. |
+| **Backend** | `backend/app/services/assistant_service.py` | Live sky context prompting, optional Gemini LLM call, and comparative astrophysics fallback. |
 | **AR Engine** | `app/src/engines/ar/dsoCatalog.ts` | On-device 26-object Messier/NGC catalog with 3D ICRS unit vectors. |
 | **Backend** | `backend/app/engines/astronomy/astronomy_engine.py` | Vectorized ephemeris calculations, topocentric alt/az transforms, horizon filtering. |
 | **Backend** | `backend/app/services/star_service.py` | Hipparcos row resolution, parallax-distance computation, enriched scientific data. |
