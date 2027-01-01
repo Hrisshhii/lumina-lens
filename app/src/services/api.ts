@@ -122,3 +122,36 @@ export async function getDsoDetail(dsoId: string): Promise<DeepSkyObjectDto> {
   }
   return response.json();
 }
+
+export interface SkyContextDto {
+  latitude?: number;
+  longitude?: number;
+  target_object?: string;
+  visible_stars?: Star[];
+  visible_dsos?: DeepSkyObjectDto[];
+}
+
+export interface AssistantResponseDto {
+  answer: string;
+  mode: "llm" | "astrophysics_engine";
+  referenced_objects: string[];
+  suggested_followups: string[];
+}
+
+export async function askAstroAssistant(
+  question: string,
+  skyContext?: SkyContextDto
+): Promise<AssistantResponseDto> {
+  const response = await fetch(`${BASE_URL}/assistant/ask`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      question,
+      sky_context: skyContext,
+    }),
+  });
+  if (!response.ok) {
+    throw new Error(`Assistant request failed: ${response.statusText}`);
+  }
+  return response.json();
+}
