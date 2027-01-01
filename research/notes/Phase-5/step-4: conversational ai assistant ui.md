@@ -1,4 +1,4 @@
-# Step 4: Conversational AI Assistant UI (`AstroAssistantModal.tsx`)
+# Step 4: Conversational AI Assistant UI (`AstroAssistantModal.tsx`) (Completed ✅)
 
 ## Objective
 Build the conversational AI astronomy companion interface (`AstroAssistantModal.tsx`) and typed HTTP client (`askAstroAssistant` in `app/src/services/api.ts`) so users can ask natural-language questions about stars, Deep-Sky Objects, and live sky conditions, with one-tap suggested prompts and initial target pre-filling.
