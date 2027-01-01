@@ -218,6 +218,7 @@ User Device                Mobile App              FastAPI Backend         Astro
 | **Frontend** | `app/src/components/ARSkyCanvas.tsx` | Interactive 60 FPS AR sky canvas rendering magnitude-scaled star pins, glowing halos, horizon compass beacons, zenith, and tap-to-inspect star/constellation modals. |
 | **Frontend** | `app/src/components/SkyDomeView.tsx` | 2D celestial radar / dome view with polar Alt/Az projection, magnitude dot scaling, filter chips, and device aim reticle. |
 | **Frontend** | `app/src/components/StarDetailModal.tsx` | Slide-up modal displaying detailed astrophysical profile and descriptions. |
+| **Frontend** | `app/src/components/AstroAssistantModal.tsx` | Conversational AI astronomy chat sheet with live sky context injection & quick prompts. |
 | **Frontend** | `app/src/engines/sensor/location.ts` | Requests location permissions and retrieves device latitude, longitude, and altitude. |
 | **Frontend** | `app/src/engines/sensor/orientation.ts` | Custom hook consuming magnetometer and accelerometer with angular filtering. |
 | **Frontend** | `app/src/engines/sensor/index.ts` | Barrel file re-exporting sensor engine utilities. |
