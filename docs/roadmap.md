@@ -94,8 +94,8 @@ This document outlines the multi-phase journey of **Lumina Lens**, from initial 
 - [x] **Step 1: Deep-Sky Object (Messier & NGC) Catalog Engine (Completed ✅):** Multi-hemisphere 26-object DSO catalog with topocentric `(Alt, Az)` backend endpoints (`/dso/visible`, `/dso/{dso_id}`) and on-device AR catalog (`dsoCatalog.ts`).
 - [x] **Step 2: AR Deep-Sky Object Projection & Markers (Completed ✅):** Project visible DSOs onto `ARSkyCanvas` with distinct galaxy/nebula/cluster markers and tap-to-inspect details.
 - [x] **Step 3: Context-Aware AI Astronomy Assistant Backend (Completed ✅):** FastAPI `/assistant/ask` service injecting live visible sky context and comparative astronomy (`assistant_service.py`).
-- [ ] **Step 4: Conversational AI Assistant UI (Current 🔄):** Night-sky chat modal (`AstroAssistantModal.tsx`) with context-aware prompts and Red Night Vision mode.
-- [ ] **Step 5: Full-Stack Integration & Phase 5 Verification:** Wire AI Assistant and DSO layers across `App.tsx`, `StarDetailModal.tsx`, and `CameraViewfinder.tsx`.
+- [x] **Step 4: Conversational AI Assistant UI (Completed ✅):** Night-sky chat modal (`AstroAssistantModal.tsx`) with context-aware prompts and typed client (`askAstroAssistant`).
+- [ ] **Step 5: Full-Stack Integration & Phase 5 Verification (Current 🔄):** Wire AI Assistant and DSO layers across `App.tsx`, `StarDetailModal.tsx`, and `CameraViewfinder.tsx`.
 
 ---
 
